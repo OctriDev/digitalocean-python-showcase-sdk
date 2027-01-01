@@ -13260,7 +13260,7 @@
         "databases"
       ],
       "mode": "normal",
-      "owner": "databases._update_connection_pool",
+      "owner": "databases._delete_connection_pool",
       "arguments": {
         "database_cluster_uuid": "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
         "pool_name": "backend-pool"
@@ -13288,7 +13288,7 @@
         "databases"
       ],
       "mode": "normal",
-      "owner": "databases._update_connection_pool",
+      "owner": "databases._delete_connection_pool",
       "arguments": {
         "database_cluster_uuid": "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
         "pool_name": "backend-pool"
@@ -17496,7 +17496,7 @@
         "databases"
       ],
       "mode": "normal",
-      "owner": "databases._update_connection_pool",
+      "owner": "databases._pools",
       "arguments": {
         "database_cluster_uuid": "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
         "pool_name": "backend-pool",
@@ -17537,7 +17537,7 @@
         "databases"
       ],
       "mode": "normal",
-      "owner": "databases._update_connection_pool",
+      "owner": "databases._pools",
       "arguments": {
         "database_cluster_uuid": "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
         "pool_name": "backend-pool",

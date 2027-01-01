@@ -78,6 +78,13 @@ from ._dbs import (
     databases_list_raw_sync,
     databases_list_sync,
 )
+from ._delete_connection_pool import (
+    DatabasesDeleteConnectionPoolError,
+    databases_delete_connection_pool,
+    databases_delete_connection_pool_raw,
+    databases_delete_connection_pool_raw_sync,
+    databases_delete_connection_pool_sync,
+)
 from ._delete_kafka_topic import (
     DatabasesDeleteKafkaTopicError,
     databases_delete_kafka_topic,
@@ -257,6 +264,7 @@ from ._pools import (
     DatabasesAddConnectionPoolError,
     DatabasesGetConnectionPoolError,
     DatabasesListConnectionPoolsError,
+    DatabasesUpdateConnectionPoolError,
     databases_add_connection_pool,
     databases_add_connection_pool_raw,
     databases_add_connection_pool_raw_sync,
@@ -269,6 +277,10 @@ from ._pools import (
     databases_list_connection_pools_raw,
     databases_list_connection_pools_raw_sync,
     databases_list_connection_pools_sync,
+    databases_update_connection_pool,
+    databases_update_connection_pool_raw,
+    databases_update_connection_pool_raw_sync,
+    databases_update_connection_pool_sync,
 )
 from ._promote_replica import (
     DatabasesPromoteReplicaError,
@@ -366,18 +378,6 @@ from ._topics import (
     databases_update_kafka_topic_raw,
     databases_update_kafka_topic_raw_sync,
     databases_update_kafka_topic_sync,
-)
-from ._update_connection_pool import (
-    DatabasesDeleteConnectionPoolError,
-    DatabasesUpdateConnectionPoolError,
-    databases_delete_connection_pool,
-    databases_delete_connection_pool_raw,
-    databases_delete_connection_pool_raw_sync,
-    databases_delete_connection_pool_sync,
-    databases_update_connection_pool,
-    databases_update_connection_pool_raw,
-    databases_update_connection_pool_raw_sync,
-    databases_update_connection_pool_sync,
 )
 from ._update_user import (
     DatabasesResetAuthError,

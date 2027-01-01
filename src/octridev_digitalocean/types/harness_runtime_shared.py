@@ -122,13 +122,13 @@ class AgentManifestSpecSandboxMountsItem(BaseModel):
     """
     bucket: str
     """Example: my-bucket"""
-    access_key_ref: str = Field(alias="accessKeyRef")
+    access_key_ref: str = Field(validation_alias="accessKeyRef", serialization_alias="accessKeyRef")
     """
     Names a declared tenantSecret slot in spec.secrets.
 
     Example: my-secret
     """
-    secret_key_ref: str = Field(alias="secretKeyRef")
+    secret_key_ref: str = Field(validation_alias="secretKeyRef", serialization_alias="secretKeyRef")
     """
     Names a declared tenantSecret slot in spec.secrets.
 
@@ -140,7 +140,9 @@ class AgentManifestSpecSandboxMountsItem(BaseModel):
 
     Example: https://nyc3.digitaloceanspaces.com
     """
-    read_only: bool | None = Field(None, alias="readOnly")
+    read_only: bool | None = Field(
+        default=None, validation_alias="readOnly", serialization_alias="readOnly"
+    )
     """Example: true"""
 
     @model_validator(mode="before")
@@ -180,19 +182,25 @@ class AgentManifestSpecSandboxEgress(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     allow: list[AgentManifestSpecSandboxEgressAllowItem] | None = None
-    allow_ips: list[str] | None = Field(None, alias="allowIps")
+    allow_ips: list[str] | None = Field(
+        default=None, validation_alias="allowIps", serialization_alias="allowIps"
+    )
     """
     Exact IPv4/IPv6 literals (not CIDRs).
 
     Example: ["example"]
     """
-    vpc_uuid: str | None = Field(None, alias="vpcUuid")
+    vpc_uuid: str | None = Field(
+        default=None, validation_alias="vpcUuid", serialization_alias="vpcUuid"
+    )
     """
     Customer VPC UUID. Create-time immutable.
 
     Example: example
     """
-    subnet_uuid: str | None = Field(None, alias="subnetUuid")
+    subnet_uuid: str | None = Field(
+        default=None, validation_alias="subnetUuid", serialization_alias="subnetUuid"
+    )
     """
     Optional subnet within vpcUuid.
 
@@ -217,22 +225,36 @@ class AgentManifestSpecSandbox(BaseModel):
 
     Example: example
     """
-    persistent_workspace: bool | None = Field(None, alias="persistentWorkspace")
+    persistent_workspace: bool | None = Field(
+        default=None,
+        validation_alias="persistentWorkspace",
+        serialization_alias="persistentWorkspace",
+    )
     """Example: true"""
-    idle_timeout_seconds: int | None = Field(None, alias="idleTimeoutSeconds")
+    idle_timeout_seconds: int | None = Field(
+        default=None,
+        validation_alias="idleTimeoutSeconds",
+        serialization_alias="idleTimeoutSeconds",
+    )
     """
     Inactivity suspend timeout. 0 means tenant policy default.
 
     Example: 1
     """
-    max_lifetime_seconds: int | None = Field(None, alias="maxLifetimeSeconds")
+    max_lifetime_seconds: int | None = Field(
+        default=None,
+        validation_alias="maxLifetimeSeconds",
+        serialization_alias="maxLifetimeSeconds",
+    )
     """
     Hard wall-clock ceiling for the whole session, independent of activity. Accepted, not yet
     enforced (returns a warning).
 
     Example: 1
     """
-    size_slug: str | None = Field(None, alias="sizeSlug")
+    size_slug: str | None = Field(
+        default=None, validation_alias="sizeSlug", serialization_alias="sizeSlug"
+    )
     """
     Requested sandbox size (catalog: GET /v2/agents/sessions/sandbox/sizes). Empty means the service
     default.
@@ -287,7 +309,7 @@ class AgentManifestSpecToolsMcpServersItemAuth(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    secret_ref: str = Field(alias="secretRef")
+    secret_ref: str = Field(validation_alias="secretRef", serialization_alias="secretRef")
     """
     Tenant-vault secret name.
 
@@ -353,7 +375,9 @@ class AgentManifestSpecToolsMcpServersItem(BaseModel):
 
     Example: ["example"]
     """
-    preload_tools: list[str] | None = Field(None, alias="preloadTools")
+    preload_tools: list[str] | None = Field(
+        default=None, validation_alias="preloadTools", serialization_alias="preloadTools"
+    )
     """
     Catalog form only. Individual tools (optional integer pin) advertised directly in the session
     MCP tools/list next to the action_search/action_invoke/action_code meta tools. Each entry must
@@ -388,7 +412,9 @@ class AgentManifestSpecTools(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    mcp_servers: list[AgentManifestSpecToolsMcpServersItem] | None = Field(None, alias="mcpServers")
+    mcp_servers: list[AgentManifestSpecToolsMcpServersItem] | None = Field(
+        default=None, validation_alias="mcpServers", serialization_alias="mcpServers"
+    )
     bundle: str | None = None
     """Example: default"""
 
@@ -428,7 +454,9 @@ class AgentManifestSpecSkillsItem(BaseModel):
 
     Example: {}
     """
-    allowed_tools: list[str] | None = Field(None, alias="allowedTools")
+    allowed_tools: list[str] | None = Field(
+        default=None, validation_alias="allowedTools", serialization_alias="allowedTools"
+    )
     """
     Advisory scoping of which tools the skill expects to use (experimental in the skills standard).
     NOT a security boundary - spec.permissions remains the only enforcement surface.
@@ -515,13 +543,23 @@ class AgentManifestSpecDefaultsBudget(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    max_cost_usd: float | None = Field(None, alias="maxCostUSD")
+    max_cost_usd: float | None = Field(
+        default=None, validation_alias="maxCostUSD", serialization_alias="maxCostUSD"
+    )
     """Example: 1"""
-    max_steps: int | None = Field(None, alias="maxSteps")
+    max_steps: int | None = Field(
+        default=None, validation_alias="maxSteps", serialization_alias="maxSteps"
+    )
     """Example: 1"""
-    max_wall_clock_seconds: int | None = Field(None, alias="maxWallClockSeconds")
+    max_wall_clock_seconds: int | None = Field(
+        default=None,
+        validation_alias="maxWallClockSeconds",
+        serialization_alias="maxWallClockSeconds",
+    )
     """Example: 1"""
-    on_breach: Literal["pause", "humanInput", "fail"] | str | None = Field(None, alias="onBreach")
+    on_breach: Literal["pause", "humanInput", "fail"] | str | None = Field(
+        default=None, validation_alias="onBreach", serialization_alias="onBreach"
+    )
     """Example: pause"""
 
 
@@ -536,7 +574,9 @@ class AgentManifestSpecDefaults(BaseModel):
 class AgentManifestSpecServingScaleToZero(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
-    idle_seconds: int | None = Field(None, alias="idleSeconds")
+    idle_seconds: int | None = Field(
+        default=None, validation_alias="idleSeconds", serialization_alias="idleSeconds"
+    )
     """Example: 1"""
 
 
@@ -545,13 +585,21 @@ class AgentManifestSpecServing(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    min_replicas: int | None = Field(None, alias="minReplicas")
+    min_replicas: int | None = Field(
+        default=None, validation_alias="minReplicas", serialization_alias="minReplicas"
+    )
     """Example: 1"""
-    max_replicas: int | None = Field(None, alias="maxReplicas")
+    max_replicas: int | None = Field(
+        default=None, validation_alias="maxReplicas", serialization_alias="maxReplicas"
+    )
     """Example: 1"""
-    target_concurrency: int | None = Field(None, alias="targetConcurrency")
+    target_concurrency: int | None = Field(
+        default=None, validation_alias="targetConcurrency", serialization_alias="targetConcurrency"
+    )
     """Example: 1"""
-    scale_to_zero: AgentManifestSpecServingScaleToZero | None = Field(None, alias="scaleToZero")
+    scale_to_zero: AgentManifestSpecServingScaleToZero | None = Field(
+        default=None, validation_alias="scaleToZero", serialization_alias="scaleToZero"
+    )
 
 
 class AgentManifestSpec(BaseModel):
@@ -648,7 +696,7 @@ class AgentManifest(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     api_version: Literal["agents.digitalocean.com/v1alpha1"] | str | None = Field(
-        None, alias="apiVersion"
+        default=None, validation_alias="apiVersion", serialization_alias="apiVersion"
     )
     """
     Legacy envelope only - must be "agents.digitalocean.com/v1alpha1", and its presence is what

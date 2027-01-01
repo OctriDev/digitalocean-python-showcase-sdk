@@ -142,37 +142,49 @@ class SpanRecord(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    trace_id: str | None = Field(None, alias="traceId")
+    trace_id: str | None = Field(
+        default=None, validation_alias="traceId", serialization_alias="traceId"
+    )
     """
     The trace identifier the span belongs to.
 
     Example: 4bf92f3577b34da6a3ce929d0e0e4736
     """
-    span_id: str | None = Field(None, alias="spanId")
+    span_id: str | None = Field(
+        default=None, validation_alias="spanId", serialization_alias="spanId"
+    )
     """
     The span identifier.
 
     Example: 00f067aa0ba902b7
     """
-    parent_span_id: str | None = Field(None, alias="parentSpanId")
+    parent_span_id: str | None = Field(
+        default=None, validation_alias="parentSpanId", serialization_alias="parentSpanId"
+    )
     """
     The parent span identifier. Omitted for root spans.
 
     Example: 00f067aa0ba902b6
     """
-    start_time: DateTimeOrText | None = Field(None, alias="startTime")
+    start_time: DateTimeOrText | None = Field(
+        default=None, validation_alias="startTime", serialization_alias="startTime"
+    )
     """
     The span start time.
 
     Example: 2026-09-30T00:00:00Z
     """
-    end_time: DateTimeOrText | None = Field(None, alias="endTime")
+    end_time: DateTimeOrText | None = Field(
+        default=None, validation_alias="endTime", serialization_alias="endTime"
+    )
     """
     The span end time.
 
     Example: 2026-09-30T00:00:01Z
     """
-    duration_ns: int | None = Field(None, alias="durationNs")
+    duration_ns: int | None = Field(
+        default=None, validation_alias="durationNs", serialization_alias="durationNs"
+    )
     """
     The span duration in nanoseconds.
 
@@ -190,19 +202,25 @@ class SpanRecord(BaseModel):
 
     Example: Server
     """
-    status_code: str | None = Field(None, alias="statusCode")
+    status_code: str | None = Field(
+        default=None, validation_alias="statusCode", serialization_alias="statusCode"
+    )
     """
     The span status code.
 
     Example: Ok
     """
-    status_message: str | None = Field(None, alias="statusMessage")
+    status_message: str | None = Field(
+        default=None, validation_alias="statusMessage", serialization_alias="statusMessage"
+    )
     """
     The span status message. Omitted when empty.
 
     Example: connection reset by peer
     """
-    service_name: str | None = Field(None, alias="serviceName")
+    service_name: str | None = Field(
+        default=None, validation_alias="serviceName", serialization_alias="serviceName"
+    )
     """
     The name of the service that emitted the span.
 

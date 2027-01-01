@@ -21,6 +21,7 @@ from ._client_config import (
 from ._client_transport import (
     _apply_auth,
     _apply_auth_sync,
+    _apply_default_headers,
     _body_kwargs,
     _check_file_text,
     _check_headers,
@@ -190,12 +191,20 @@ def _stream_failure(error: httpx.HTTPError, cfg: ClientConfig) -> SdkError:
 
 
 def _read_event(
-    frame: SdkStreamEvent[str], response: httpx.Response, event_text: bool, declares_error: bool
+    frame: SdkStreamEvent[str],
+    response: httpx.Response,
+    event_text: bool,
+    declares_error: bool,
+    error_frames: bool,
 ) -> SdkStreamEvent[Any]:
     """Decodes one event. An event called ``error`` ends the stream, unless the
-    API declares it: what came before it would look like the whole answer."""
+    API declares it, and so does an object with an ``error`` in it where
+    ``error_frames`` is set: what came before it would look like the whole answer."""
     if frame.event != "error" or declares_error:
-        return _decode_stream_event(frame, event_text)
+        event = _decode_stream_event(frame, event_text)
+        body = event.data
+        if not (error_frames and isinstance(body, dict) and isinstance(body.get("error"), dict)):
+            return event
     try:
         body = _json.loads(frame.data)
     except _json.JSONDecodeError:
@@ -246,6 +255,7 @@ async def sdk_stream(
     chunk_domain: str = "bytes",
     event_text: bool = False,
     declares_error: bool = False,
+    error_frames: bool = False,
     config: ClientConfig | SdkNamespace | None = None,
     request_options: StreamRequestOptions | None = None,
 ) -> AsyncIterator[SdkStreamEvent[Any]]:
@@ -278,6 +288,7 @@ async def sdk_stream(
         headers.update(request_options.get("headers", {}))
     if foreign:
         headers = _without_credential_headers(headers)
+    _apply_default_headers(headers)
     if json is not None and not content_type.startswith("multipart/form-data"):
         headers["Content-Type"] = content_type
     _check_headers(headers)
@@ -327,11 +338,11 @@ async def sdk_stream(
                 for frame in parser.feed(chunk):
                     if _is_stream_done(frame.data):
                         return
-                    yield _read_event(frame, response, event_text, declares_error)
+                    yield _read_event(frame, response, event_text, declares_error, error_frames)
             for frame in parser.finish():
                 if _is_stream_done(frame.data):
                     return
-                yield _read_event(frame, response, event_text, declares_error)
+                yield _read_event(frame, response, event_text, declares_error, error_frames)
     except httpx.HTTPError as error:
         raise _stream_failure(error, cfg) from error
 
@@ -351,6 +362,7 @@ def sdk_stream_sync(
     chunk_domain: str = "bytes",
     event_text: bool = False,
     declares_error: bool = False,
+    error_frames: bool = False,
     config: ClientConfig | SdkNamespace | None = None,
     request_options: StreamRequestOptions | None = None,
 ) -> Iterator[SdkStreamEvent[Any]]:
@@ -383,6 +395,7 @@ def sdk_stream_sync(
         headers.update(request_options.get("headers", {}))
     if foreign:
         headers = _without_credential_headers(headers)
+    _apply_default_headers(headers)
     if json is not None and not content_type.startswith("multipart/form-data"):
         headers["Content-Type"] = content_type
     _check_headers(headers)
@@ -432,10 +445,10 @@ def sdk_stream_sync(
                 for frame in parser.feed(chunk):
                     if _is_stream_done(frame.data):
                         return
-                    yield _read_event(frame, response, event_text, declares_error)
+                    yield _read_event(frame, response, event_text, declares_error, error_frames)
             for frame in parser.finish():
                 if _is_stream_done(frame.data):
                     return
-                yield _read_event(frame, response, event_text, declares_error)
+                yield _read_event(frame, response, event_text, declares_error, error_frames)
     except httpx.HTTPError as error:
         raise _stream_failure(error, cfg) from error

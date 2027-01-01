@@ -65,7 +65,7 @@ class ErrorEnvelope(BaseModel):
         ]
         | str
         | None
-    ) = Field(None, alias="class")
+    ) = Field(default=None, validation_alias="class", serialization_alias="class")
     """
     The failure class. Branch on this value rather than on `message`, which may change.
 
@@ -224,7 +224,9 @@ class ToolResult(BaseModel):
     """
     error: ErrorEnvelope | None = None
     """Describes why a request or tool call failed and whether retrying can help."""
-    meta: dict[str, Any] | None = Field(None, alias="_meta")
+    meta: dict[str, Any] | None = Field(
+        default=None, validation_alias="_meta", serialization_alias="_meta"
+    )
     """
     Additional result metadata. Keys include:
 
@@ -306,7 +308,9 @@ class DataPlaneSearchToolsResponse(BaseModel, SdkResource):
     output: DataPlaneSearchToolsResponseOutput | None = None
     error: ErrorEnvelope | None = None
     """Describes why a request or tool call failed and whether retrying can help."""
-    meta: dict[str, Any] | None = Field(None, alias="_meta")
+    meta: dict[str, Any] | None = Field(
+        default=None, validation_alias="_meta", serialization_alias="_meta"
+    )
     """
     Additional result metadata. Keys include:
 

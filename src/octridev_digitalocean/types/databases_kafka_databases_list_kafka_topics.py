@@ -374,7 +374,9 @@ class KafkaSchemaVerbose(BaseModel):
 
     Example: AVRO
     """
-    schema_: str | None = Field(None, alias="schema")
+    schema_: str | None = Field(
+        default=None, validation_alias="schema", serialization_alias="schema"
+    )
     """
     The schema definition in the specified format.
 
@@ -430,7 +432,7 @@ class KafkaSchema(BaseModel, SdkResource):
 
     Example: AVRO
     """
-    schema_: str = Field(alias="schema")
+    schema_: str = Field(validation_alias="schema", serialization_alias="schema")
     """
     The schema definition in the specified format.
 
@@ -480,7 +482,7 @@ class KafkaSchemaVersion(BaseModel, SdkResource):
 
     Example: AVRO
     """
-    schema_: str = Field(alias="schema")
+    schema_: str = Field(validation_alias="schema", serialization_alias="schema")
     """
     The schema definition in the specified format.
 

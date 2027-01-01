@@ -139,7 +139,9 @@ class DatabaseKafkaSchemaCreate(BaseModel):
 
     Example: AVRO
     """
-    schema_: str | None = Field(None, alias="schema")
+    schema_: str | None = Field(
+        default=None, validation_alias="schema", serialization_alias="schema"
+    )
     """
     The schema definition in the specified format.
 

@@ -111,8 +111,8 @@ async def functions_create_namespace(
 
     Args:
         region: The [datacenter
-            region](https://docs.digitalocean.com/products/platform/availability-matrix/#availab
-            le-datacenters) in which to create the namespace.
+            region](https://docs.digitalocean.com/products/platform/availability-matrix/#available-datacenters)
+            in which to create the namespace.
         label: The namespace's unique name.
     """
 
@@ -172,8 +172,8 @@ def functions_create_namespace_sync(
 
     Args:
         region: The [datacenter
-            region](https://docs.digitalocean.com/products/platform/availability-matrix/#availab
-            le-datacenters) in which to create the namespace.
+            region](https://docs.digitalocean.com/products/platform/availability-matrix/#available-datacenters)
+            in which to create the namespace.
         label: The namespace's unique name.
     """
 

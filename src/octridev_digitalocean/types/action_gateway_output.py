@@ -136,19 +136,25 @@ class OutputViewAudit(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    created_at: DateTimeOrText | None = Field(None, alias="createdAt")
+    created_at: DateTimeOrText | None = Field(
+        default=None, validation_alias="createdAt", serialization_alias="createdAt"
+    )
     """
     When the resource was created.
 
     Example: 2026-09-01T16:00:00Z
     """
-    updated_at: DateTimeOrText | None = Field(None, alias="updatedAt")
+    updated_at: DateTimeOrText | None = Field(
+        default=None, validation_alias="updatedAt", serialization_alias="updatedAt"
+    )
     """
     When the resource was last modified.
 
     Example: 2026-09-01T16:00:00Z
     """
-    deleted_at: DateTimeOrText | None = Field(None, alias="deletedAt")
+    deleted_at: DateTimeOrText | None = Field(
+        default=None, validation_alias="deletedAt", serialization_alias="deletedAt"
+    )
     """
     Set once the resource is deleted.
 

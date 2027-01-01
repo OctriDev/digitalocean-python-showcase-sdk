@@ -180,7 +180,7 @@ class AppJobInvocations(BaseModel, SdkResource):
 class AppEventAutoscalingComponentsValue(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
-    from_: int | None = Field(None, alias="from")
+    from_: int | None = Field(default=None, validation_alias="from", serialization_alias="from")
     """
     The number of replicas before scaling
 

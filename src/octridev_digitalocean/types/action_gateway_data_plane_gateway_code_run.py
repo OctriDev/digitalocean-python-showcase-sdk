@@ -53,7 +53,9 @@ class ExecuteCodeResponse(BaseModel, SdkResource):
     output: ExecuteCodeResponseOutput | None = None
     error: ErrorEnvelope | None = None
     """Describes why a request or tool call failed and whether retrying can help."""
-    meta: dict[str, Any] | None = Field(None, alias="_meta")
+    meta: dict[str, Any] | None = Field(
+        default=None, validation_alias="_meta", serialization_alias="_meta"
+    )
     """
     Additional result metadata. Keys include:
 
@@ -145,7 +147,9 @@ class SessionTool(BaseModel):
     """Example: Web Search"""
     description: str | None = None
     """Example: Search the public web and return ranked results with titles and URLs."""
-    input_schema: dict[str, Any] | None = Field(None, alias="inputSchema")
+    input_schema: dict[str, Any] | None = Field(
+        default=None, validation_alias="inputSchema", serialization_alias="inputSchema"
+    )
     """
     The JSON Schema for the tool's `arguments`.
 
@@ -164,7 +168,9 @@ class SessionTool(BaseModel):
       }
     }
     """
-    output_schema: dict[str, Any] | None = Field(None, alias="outputSchema")
+    output_schema: dict[str, Any] | None = Field(
+        default=None, validation_alias="outputSchema", serialization_alias="outputSchema"
+    )
     """
     The JSON Schema for the tool's output, or for the output view bound to the tool in the session.
 
@@ -175,7 +181,9 @@ class SessionTool(BaseModel):
     Advisory hints about a tool's behavior, with the meaning of MCP tool annotations. Do not rely on
     them for security decisions.
     """
-    meta: dict[str, Any] | None = Field(None, alias="_meta")
+    meta: dict[str, Any] | None = Field(
+        default=None, validation_alias="_meta", serialization_alias="_meta"
+    )
     """
     Additional tool metadata.
 
@@ -193,7 +201,9 @@ class SessionTool(BaseModel):
 
     Example: true
     """
-    streaming_safe: bool | None = Field(None, alias="streamingSafe")
+    streaming_safe: bool | None = Field(
+        default=None, validation_alias="streamingSafe", serialization_alias="streamingSafe"
+    )
     """Example: false"""
 
 
@@ -214,7 +224,9 @@ class SearchToolsResult(BaseModel):
     """Example: Web Search"""
     description: str | None = None
     """Example: Search the public web and return ranked results with titles and URLs."""
-    input_schema: dict[str, Any] | None = Field(None, alias="inputSchema")
+    input_schema: dict[str, Any] | None = Field(
+        default=None, validation_alias="inputSchema", serialization_alias="inputSchema"
+    )
     """
     The JSON Schema for the tool's `arguments`.
 

@@ -36,14 +36,14 @@ async def kubernetes_get_credentials(
     contains token-based authentication for clusters supporting it, and
     certificate-based authentication otherwise. For a list of supported versions and
     more information, see "[How to Connect to a DigitalOcean Kubernetes
-    Cluster](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster
-    /)". To retrieve credentials for accessing a Kubernetes cluster, send a GET request
-    to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials`. Clusters supporting
+    Cluster](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/)".
+    To retrieve credentials for accessing a Kubernetes cluster, send a GET request to
+    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials`. Clusters supporting
     token-based authentication may define an expiration by passing a duration in seconds
     as a query parameter to
-    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials?expiry_seconds=$DURATION_IN_SEC
-    ONDS`. If not set or 0, then the token will have a 7 day expiry. The query parameter
-    has no impact in certificate-based authentication.
+    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials?expiry_seconds=$DURATION_IN_SECONDS`.
+    If not set or 0, then the token will have a 7 day expiry. The query parameter has no
+    impact in certificate-based authentication.
 
     Args:
         cluster_id: A unique ID that can be used to reference a Kubernetes cluster.
@@ -106,14 +106,14 @@ def kubernetes_get_credentials_sync(
     contains token-based authentication for clusters supporting it, and
     certificate-based authentication otherwise. For a list of supported versions and
     more information, see "[How to Connect to a DigitalOcean Kubernetes
-    Cluster](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster
-    /)". To retrieve credentials for accessing a Kubernetes cluster, send a GET request
-    to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials`. Clusters supporting
+    Cluster](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/)".
+    To retrieve credentials for accessing a Kubernetes cluster, send a GET request to
+    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials`. Clusters supporting
     token-based authentication may define an expiration by passing a duration in seconds
     as a query parameter to
-    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials?expiry_seconds=$DURATION_IN_SEC
-    ONDS`. If not set or 0, then the token will have a 7 day expiry. The query parameter
-    has no impact in certificate-based authentication.
+    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials?expiry_seconds=$DURATION_IN_SECONDS`.
+    If not set or 0, then the token will have a 7 day expiry. The query parameter has no
+    impact in certificate-based authentication.
 
     Args:
         cluster_id: A unique ID that can be used to reference a Kubernetes cluster.

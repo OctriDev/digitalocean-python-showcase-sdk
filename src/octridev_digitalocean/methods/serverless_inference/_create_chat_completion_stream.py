@@ -173,6 +173,7 @@ async def inference_create_chat_completion_stream(
         errors={"401": ApiError, "429": ApiError, "500": ApiError},
         stream_format="sse",
         request_options=request_options,
+        error_frames=True,
         config=_client_config,
     ):
         if _ev.data == "[DONE]":
@@ -324,6 +325,7 @@ def inference_create_chat_completion_stream_sync(
         errors={"401": ApiError, "429": ApiError, "500": ApiError},
         stream_format="sse",
         request_options=request_options,
+        error_frames=True,
         config=_client_config,
     ):
         if _ev.data == "[DONE]":

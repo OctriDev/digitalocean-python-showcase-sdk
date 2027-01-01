@@ -442,6 +442,7 @@ async def harness_get_session_events(
         },
         stream_format="sse",
         request_options=request_options,
+        error_frames=True,
         config=_client_config,
     ):
         if _ev.data == "[DONE]":
@@ -522,6 +523,7 @@ def harness_get_session_events_sync(
         },
         stream_format="sse",
         request_options=request_options,
+        error_frames=True,
         config=_client_config,
     ):
         if _ev.data == "[DONE]":

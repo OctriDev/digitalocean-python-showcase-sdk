@@ -83,7 +83,9 @@ class ResyncMcpServerResponse(BaseModel, SdkResource):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    mcp_server: McpServer | None = Field(None, alias="mcpServer")
+    mcp_server: McpServer | None = Field(
+        default=None, validation_alias="mcpServer", serialization_alias="mcpServer"
+    )
     """The server, including `syncStatus` and `syncError`."""
     tools: list[McpServerTool] | None = None
     """
@@ -110,7 +112,9 @@ class CreateSessionResponse(BaseModel, SdkResource):
 
     session: Session | None = None
     """The created session."""
-    mcp_url: str | None = Field(None, alias="mcpUrl")
+    mcp_url: str | None = Field(
+        default=None, validation_alias="mcpUrl", serialization_alias="mcpUrl"
+    )
     """
     URL of the session's MCP endpoint, for the agent to connect to.
 

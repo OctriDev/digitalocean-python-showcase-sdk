@@ -163,13 +163,12 @@ async def databases_add_connection_pool(
     For PostgreSQL database clusters, connection pools can be used to allow a database
     to share its idle connections. The popular PostgreSQL connection pooling utility
     PgBouncer is used to provide this service. [See here for more
-    information](https://docs.digitalocean.com/products/databases/postgresql/how-to/mana
-    ge-connection-pools/) about how and why to use PgBouncer connection pooling
-    including details about the available transaction modes. To add a new connection
-    pool to a PostgreSQL database cluster, send a POST request to
-    `/v2/databases/$DATABASE_ID/pools` specifying a name for the pool, the user to
-    connect with, the database to connect to, as well as its desired size and
-    transaction mode.
+    information](https://docs.digitalocean.com/products/databases/postgresql/how-to/manage-connection-pools/)
+    about how and why to use PgBouncer connection pooling including details about the
+    available transaction modes. To add a new connection pool to a PostgreSQL database
+    cluster, send a POST request to `/v2/databases/$DATABASE_ID/pools` specifying a name
+    for the pool, the user to connect with, the database to connect to, as well as its
+    desired size and transaction mode.
 
     Args:
         database_cluster_uuid: A unique identifier for a database cluster.
@@ -288,13 +287,12 @@ def databases_add_connection_pool_sync(
     For PostgreSQL database clusters, connection pools can be used to allow a database
     to share its idle connections. The popular PostgreSQL connection pooling utility
     PgBouncer is used to provide this service. [See here for more
-    information](https://docs.digitalocean.com/products/databases/postgresql/how-to/mana
-    ge-connection-pools/) about how and why to use PgBouncer connection pooling
-    including details about the available transaction modes. To add a new connection
-    pool to a PostgreSQL database cluster, send a POST request to
-    `/v2/databases/$DATABASE_ID/pools` specifying a name for the pool, the user to
-    connect with, the database to connect to, as well as its desired size and
-    transaction mode.
+    information](https://docs.digitalocean.com/products/databases/postgresql/how-to/manage-connection-pools/)
+    about how and why to use PgBouncer connection pooling including details about the
+    available transaction modes. To add a new connection pool to a PostgreSQL database
+    cluster, send a POST request to `/v2/databases/$DATABASE_ID/pools` specifying a name
+    for the pool, the user to connect with, the database to connect to, as well as its
+    desired size and transaction mode.
 
     Args:
         database_cluster_uuid: A unique identifier for a database cluster.
@@ -511,10 +509,176 @@ def databases_get_connection_pool_raw_sync(
     )
 
 
+DatabasesUpdateConnectionPoolError: TypeAlias = ApiError
+
+
+async def databases_update_connection_pool(
+    _client_config: ClientConfig | SdkNamespace,
+    database_cluster_uuid: str,
+    pool_name: str,
+    mode: str,
+    size: int,
+    db: str,
+    user: str | None = None,
+    *,
+    request_options: RequestOptions | None = None,
+) -> None:
+    """To update a connection pool for a PostgreSQL database cluster, send a PUT request to
+    `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`.
+
+    Args:
+        database_cluster_uuid: A unique identifier for a database cluster.
+        pool_name: The name used to identify the connection pool.
+        mode: The PGBouncer transaction mode for the connection pool. The allowed values are
+            session, transaction, and statement.
+        size: The desired size of the PGBouncer connection pool. The maximum allowed size is
+            determined by the size of the cluster's primary node. 25 backend server connections
+            are allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a
+            primary node with 1 GB of RAM allows for a maximum of 22 backend server connections
+            while one with 4 GB would allow for 97. Note that these are shared across all
+            connection pools in a cluster.
+        db: The database for use with the connection pool.
+        user: The name of the user for use with the connection pool. When excluded, all
+            sessions connect to the database as the inbound user.
+    """
+
+    (
+        await databases_update_connection_pool_raw(
+            _client_config,
+            database_cluster_uuid,
+            pool_name,
+            mode,
+            size,
+            db,
+            user,
+            request_options=request_options,
+        )
+    ).parse()
+
+
+async def databases_update_connection_pool_raw(
+    _client_config: ClientConfig | SdkNamespace,
+    database_cluster_uuid: str,
+    pool_name: str,
+    mode: str,
+    size: int,
+    db: str,
+    user: str | None = None,
+    *,
+    request_options: RequestOptions | None = None,
+) -> SdkRawResponse[None]:
+    """``databases_update_connection_pool`` before decoding.
+
+    ``parse()`` on the result decodes it.
+    """
+
+    validate_uuid("database_cluster_uuid", database_cluster_uuid)
+
+    _resp = await sdk_request(
+        "PUT",
+        f"/v2/databases/{encode_path_segment(database_cluster_uuid, 'database_cluster_uuid')}"
+        f"/pools/{encode_path_segment(pool_name, 'pool_name')}",
+        json={"mode": mode, "size": size, "db": db, **omit_none({"user": user})},
+        operation_id="databases_update_connection_pool",
+        errors={
+            "401": ApiError,
+            "404": ApiError,
+            "429": ApiError,
+            "500": ApiError,
+            "default": ApiError,
+        },
+        response_decoder="empty",
+        request_options=request_options,
+        config=_client_config,
+    )
+    return SdkRawResponse(_resp, lambda response: None)
+
+
+def databases_update_connection_pool_sync(
+    _client_config: ClientConfig | SdkNamespace,
+    database_cluster_uuid: str,
+    pool_name: str,
+    mode: str,
+    size: int,
+    db: str,
+    user: str | None = None,
+    *,
+    request_options: RequestOptions | None = None,
+) -> None:
+    """To update a connection pool for a PostgreSQL database cluster, send a PUT request to
+    `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`.
+
+    Args:
+        database_cluster_uuid: A unique identifier for a database cluster.
+        pool_name: The name used to identify the connection pool.
+        mode: The PGBouncer transaction mode for the connection pool. The allowed values are
+            session, transaction, and statement.
+        size: The desired size of the PGBouncer connection pool. The maximum allowed size is
+            determined by the size of the cluster's primary node. 25 backend server connections
+            are allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a
+            primary node with 1 GB of RAM allows for a maximum of 22 backend server connections
+            while one with 4 GB would allow for 97. Note that these are shared across all
+            connection pools in a cluster.
+        db: The database for use with the connection pool.
+        user: The name of the user for use with the connection pool. When excluded, all
+            sessions connect to the database as the inbound user.
+    """
+
+    databases_update_connection_pool_raw_sync(
+        _client_config,
+        database_cluster_uuid,
+        pool_name,
+        mode,
+        size,
+        db,
+        user,
+        request_options=request_options,
+    ).parse()
+
+
+def databases_update_connection_pool_raw_sync(
+    _client_config: ClientConfig | SdkNamespace,
+    database_cluster_uuid: str,
+    pool_name: str,
+    mode: str,
+    size: int,
+    db: str,
+    user: str | None = None,
+    *,
+    request_options: RequestOptions | None = None,
+) -> SdkRawResponse[None]:
+    """``databases_update_connection_pool_sync`` before decoding.
+
+    ``parse()`` on the result decodes it.
+    """
+
+    validate_uuid("database_cluster_uuid", database_cluster_uuid)
+
+    _resp = sdk_request_sync(
+        "PUT",
+        f"/v2/databases/{encode_path_segment(database_cluster_uuid, 'database_cluster_uuid')}"
+        f"/pools/{encode_path_segment(pool_name, 'pool_name')}",
+        json={"mode": mode, "size": size, "db": db, **omit_none({"user": user})},
+        operation_id="databases_update_connection_pool",
+        errors={
+            "401": ApiError,
+            "404": ApiError,
+            "429": ApiError,
+            "500": ApiError,
+            "default": ApiError,
+        },
+        response_decoder="empty",
+        request_options=request_options,
+        config=_client_config,
+    )
+    return SdkRawResponse(_resp, lambda response: None)
+
+
 __all__ = [
     "DatabasesAddConnectionPoolError",
     "DatabasesGetConnectionPoolError",
     "DatabasesListConnectionPoolsError",
+    "DatabasesUpdateConnectionPoolError",
     "databases_add_connection_pool",
     "databases_add_connection_pool_raw",
     "databases_add_connection_pool_raw_sync",
@@ -527,4 +691,8 @@ __all__ = [
     "databases_list_connection_pools_raw",
     "databases_list_connection_pools_raw_sync",
     "databases_list_connection_pools_sync",
+    "databases_update_connection_pool",
+    "databases_update_connection_pool_raw",
+    "databases_update_connection_pool_raw_sync",
+    "databases_update_connection_pool_sync",
 ]

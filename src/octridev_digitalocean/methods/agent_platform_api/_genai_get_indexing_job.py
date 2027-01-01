@@ -388,11 +388,10 @@ async def genai_create_knowledge_base(
             to create the knowledge base without sources, then add sources (with chunking
             strategy and sizes) using Add a Data Source to a Knowledge Base. When provided, see
             [Organize Data
-            Sources](https://docs.digitalocean.com/products/inference/how-to/create-manage-agent
-            -knowledge-bases/#add-data-sources) for best practices.
+            Sources](https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/#add-data-sources)
+            for best practices.
         embedding_model_uuid: Identifier for the [embedding
-            model](https://docs.digitalocean.com/products/genai-platform/details/models/#embeddi
-            ng-models).
+            model](https://docs.digitalocean.com/products/genai-platform/details/models/#embedding-models).
         name: Name of the knowledge base.
         project_id: Identifier of the DigitalOcean project this knowledge base will belong
             to.
@@ -504,11 +503,10 @@ def genai_create_knowledge_base_sync(
             to create the knowledge base without sources, then add sources (with chunking
             strategy and sizes) using Add a Data Source to a Knowledge Base. When provided, see
             [Organize Data
-            Sources](https://docs.digitalocean.com/products/inference/how-to/create-manage-agent
-            -knowledge-bases/#add-data-sources) for best practices.
+            Sources](https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/#add-data-sources)
+            for best practices.
         embedding_model_uuid: Identifier for the [embedding
-            model](https://docs.digitalocean.com/products/genai-platform/details/models/#embeddi
-            ng-models).
+            model](https://docs.digitalocean.com/products/genai-platform/details/models/#embedding-models).
         name: Name of the knowledge base.
         project_id: Identifier of the DigitalOcean project this knowledge base will belong
             to.

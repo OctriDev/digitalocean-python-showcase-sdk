@@ -49,3 +49,5 @@ exclude = ["build", "dist", ".venv", "venv", "egg-info"]
 asyncio_mode = "auto"
 pythonpath = ["src"]
 testpaths = ["tests"]
+# The tests call the deprecated operations too.
+filterwarnings = ["ignore::DeprecationWarning"]

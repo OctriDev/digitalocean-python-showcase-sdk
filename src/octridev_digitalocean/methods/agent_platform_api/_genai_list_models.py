@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import Literal, TypeAlias
 
+from octridev_digitalocean._deprecated import deprecated
 from octridev_digitalocean._responses import read_response
 from octridev_digitalocean.client import (
     ClientConfig,
@@ -337,6 +338,7 @@ def genai_list_model_api_keys_raw_sync(
 GenaiCreateModelApiKeyError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def genai_create_model_api_key(
     _client_config: ClientConfig | SdkNamespace,
     name: str | None = None,
@@ -390,6 +392,7 @@ async def genai_create_model_api_key_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def genai_create_model_api_key_sync(
     _client_config: ClientConfig | SdkNamespace,
     name: str | None = None,

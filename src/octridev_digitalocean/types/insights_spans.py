@@ -39,7 +39,7 @@ class SpansTimeRange(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    from_: SpansTimeBound = Field(alias="from")
+    from_: SpansTimeBound = Field(validation_alias="from", serialization_alias="from")
     """A single time bound. Exactly one of `relative` or `absolute` is set."""
     to: SpansTimeBound
     """A single time bound. Exactly one of `relative` or `absolute` is set."""
@@ -154,7 +154,9 @@ class SpansSearchRequest(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    time_range: SpansTimeRange = Field(alias="timeRange")
+    time_range: SpansTimeRange = Field(
+        validation_alias="timeRange", serialization_alias="timeRange"
+    )
     """An inclusive query time window. The window must not exceed 7 days."""
     filter: SpansFilterExpression | None = None
     """
@@ -162,7 +164,9 @@ class SpansSearchRequest(BaseModel):
     a single field, `and`/`or`/`not` combine child expressions, and `text_search` matches a
     substring across the span name, service name, and status message.
     """
-    order_by: list[SpansOrderBy] | None = Field(None, alias="orderBy")
+    order_by: list[SpansOrderBy] | None = Field(
+        default=None, validation_alias="orderBy", serialization_alias="orderBy"
+    )
     """Sort clauses applied to the result set. Defaults to `startTime` descending when omitted."""
     pagination: SpansPaginationRequest | None = None
     """Limits the number of spans returned."""
@@ -179,7 +183,9 @@ class SpansPaginationResponse(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    has_more: bool | None = Field(None, alias="hasMore")
+    has_more: bool | None = Field(
+        default=None, validation_alias="hasMore", serialization_alias="hasMore"
+    )
     """
     Whether more spans matched than were returned in this page. Cursor-based continuation is not yet
     supported.

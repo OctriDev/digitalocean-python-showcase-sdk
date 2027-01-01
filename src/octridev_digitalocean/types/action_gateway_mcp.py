@@ -17,7 +17,9 @@ class McpServer(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    server_ref: str | None = Field(None, alias="serverRef")
+    server_ref: str | None = Field(
+        default=None, validation_alias="serverRef", serialization_alias="serverRef"
+    )
     """
     Server identifier, unique within your team. The server's tool slugs are `<server_ref>_<name>`.
 
@@ -36,7 +38,9 @@ class McpServer(BaseModel):
     Example: streamable_http
     """
     credential_ref_source: Literal["none", "secret", "connection"] | str | None = Field(
-        None, alias="credentialRefSource"
+        default=None,
+        validation_alias="credentialRefSource",
+        serialization_alias="credentialRefSource",
     )
     """
     How requests to the server authenticate: none, secret (a key or token sent in the Authorization
@@ -44,7 +48,9 @@ class McpServer(BaseModel):
 
     Example: secret
     """
-    credential_ref: str | None = Field(None, alias="credentialRef")
+    credential_ref: str | None = Field(
+        default=None, validation_alias="credentialRef", serialization_alias="credentialRef"
+    )
     """
     The secret reference supplied at registration when source=secret, or the team's OAuth credential
     ID when source=connection. Empty when the server was registered with an `api_key`, whose storage
@@ -53,7 +59,7 @@ class McpServer(BaseModel):
     Example: action-infra/tool-credentials/mcp/docs/3f5b2c1e-9a7d-4e8b-b6c4-2d1f0e9a8b7c
     """
     sync_status: Literal["pending", "ok", "failed", "unsupported_protocol"] | str | None = Field(
-        None, alias="syncStatus"
+        default=None, validation_alias="syncStatus", serialization_alias="syncStatus"
     )
     """
     Outcome of the latest discovery: pending (no discovery has finished yet), ok, failed, or
@@ -61,37 +67,49 @@ class McpServer(BaseModel):
 
     Example: ok
     """
-    sync_error: str | None = Field(None, alias="syncError")
+    sync_error: str | None = Field(
+        default=None, validation_alias="syncError", serialization_alias="syncError"
+    )
     """
     Why the latest discovery failed; empty after a successful one.
 
     Example:
     """
-    last_synced_at: str | None = Field(None, alias="lastSyncedAt")
+    last_synced_at: str | None = Field(
+        default=None, validation_alias="lastSyncedAt", serialization_alias="lastSyncedAt"
+    )
     """
     When discovery last succeeded, in RFC 3339 format; empty until the first success.
 
     Example: 2026-09-20T15:04:05Z
     """
-    protocol_version: str | None = Field(None, alias="protocolVersion")
+    protocol_version: str | None = Field(
+        default=None, validation_alias="protocolVersion", serialization_alias="protocolVersion"
+    )
     """
     MCP protocol revision negotiated with the server.
 
     Example: 2025-06-18
     """
-    tool_count: int | None = Field(None, alias="toolCount")
+    tool_count: int | None = Field(
+        default=None, validation_alias="toolCount", serialization_alias="toolCount"
+    )
     """
     Number of tools discovered on the server, whether enabled or not.
 
     Example: 3
     """
-    created_at: str | None = Field(None, alias="createdAt")
+    created_at: str | None = Field(
+        default=None, validation_alias="createdAt", serialization_alias="createdAt"
+    )
     """
     When the server was registered, in RFC 3339 format.
 
     Example: 2026-09-20T15:00:00Z
     """
-    updated_at: str | None = Field(None, alias="updatedAt")
+    updated_at: str | None = Field(
+        default=None, validation_alias="updatedAt", serialization_alias="updatedAt"
+    )
     """
     When the server was last modified, in RFC 3339 format.
 
@@ -136,7 +154,9 @@ class McpServerResponse(BaseModel, SdkResource):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    mcp_server: McpServer | None = Field(None, alias="mcpServer")
+    mcp_server: McpServer | None = Field(
+        default=None, validation_alias="mcpServer", serialization_alias="mcpServer"
+    )
     """The MCP server."""
 
 
@@ -181,7 +201,9 @@ class McpServerTool(BaseModel):
 
     Example: search
     """
-    tool_slug: str | None = Field(None, alias="toolSlug")
+    tool_slug: str | None = Field(
+        default=None, validation_alias="toolSlug", serialization_alias="toolSlug"
+    )
     """
     `<server_ref>_<name>`: the tool's catalog slug, and the value to list in `enabledToolSlugs`.
 
@@ -206,7 +228,9 @@ class McpServerTool(BaseModel):
 
     Example: false
     """
-    quarantine_reason: str | None = Field(None, alias="quarantineReason")
+    quarantine_reason: str | None = Field(
+        default=None, validation_alias="quarantineReason", serialization_alias="quarantineReason"
+    )
     """
     Why the tool was quarantined; empty otherwise.
 
@@ -219,7 +243,9 @@ class McpServerToolsUpdate(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    enabled_tool_slugs: list[str] = Field(alias="enabledToolSlugs")
+    enabled_tool_slugs: list[str] = Field(
+        validation_alias="enabledToolSlugs", serialization_alias="enabledToolSlugs"
+    )
     """
     The complete set of tool slugs (`<server_ref>_<name>`) to enable; every other tool of the server
     is disabled. Empty disables every tool.
@@ -247,7 +273,7 @@ class McpServerCreateRequest(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    server_ref: str = Field(alias="serverRef")
+    server_ref: str = Field(validation_alias="serverRef", serialization_alias="serverRef")
     """
     Identifier for the server, unique within your team. Must match `^`[a-z]``[a-z0-9-]`{0,63}$`.
 
@@ -267,7 +293,9 @@ class McpServerCreateRequest(BaseModel):
     Example: streamable_http
     """
     credential_ref_source: Literal["none", "secret", "connection"] | str | None = Field(
-        None, alias="credentialRefSource"
+        default=None,
+        validation_alias="credentialRefSource",
+        serialization_alias="credentialRefSource",
     )
     """
     How requests to the server authenticate: none (the default), secret, or connection. With secret,
@@ -282,7 +310,9 @@ class McpServerCreateRequest(BaseModel):
 
     Example: Internal documentation search.
     """
-    credential_ref: str | None = Field(None, alias="credentialRef")
+    credential_ref: str | None = Field(
+        default=None, validation_alias="credentialRef", serialization_alias="credentialRef"
+    )
     """
     For `credentialRefSource` secret: a reference to a secret your team stores with DigitalOcean.
     Must match `^`[A-Za-z0-9]``[A-Za-z0-9:/_.-]`{0,254}$`. Set exactly one of `credentialRef` and

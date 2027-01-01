@@ -124,14 +124,18 @@ class Tool(BaseModel):
 
     Example: web_search
     """
-    toolkit_id: str | None = Field(None, alias="toolkitId")
+    toolkit_id: str | None = Field(
+        default=None, validation_alias="toolkitId", serialization_alias="toolkitId"
+    )
     """
     ID of the provider that offers the tool. For a tool from one of your team's MCP servers it is
     that server's `serverRef`.
 
     Example: exa
     """
-    tool_slug: str | None = Field(None, alias="toolSlug")
+    tool_slug: str | None = Field(
+        default=None, validation_alias="toolSlug", serialization_alias="toolSlug"
+    )
     """
     The provider-qualified, stable tool identifier `<toolkit_id>_<name>`. Pass this value back
     verbatim to the toolbelt add/remove endpoints; clients should treat it as opaque rather than
@@ -158,7 +162,9 @@ class Tool(BaseModel):
 
     Example: v1
     """
-    input_schema: dict[str, Any] | None = Field(None, alias="inputSchema")
+    input_schema: dict[str, Any] | None = Field(
+        default=None, validation_alias="inputSchema", serialization_alias="inputSchema"
+    )
     """
     JSON Schema the tool's arguments must satisfy.
 
@@ -179,7 +185,9 @@ class Tool(BaseModel):
       ]
     }
     """
-    output_schema: dict[str, Any] | None = Field(None, alias="outputSchema")
+    output_schema: dict[str, Any] | None = Field(
+        default=None, validation_alias="outputSchema", serialization_alias="outputSchema"
+    )
     """
     JSON Schema of the tool's result, when declared.
 
@@ -213,7 +221,9 @@ class Tool(BaseModel):
 
     Example: true
     """
-    streaming_safe: bool | None = Field(None, alias="streamingSafe")
+    streaming_safe: bool | None = Field(
+        default=None, validation_alias="streamingSafe", serialization_alias="streamingSafe"
+    )
     """
     Catalog hint that the tool's result can be streamed.
 
@@ -250,7 +260,9 @@ class ToolDefinition(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    tool_id: str | None = Field(None, alias="toolId")
+    tool_id: str | None = Field(
+        default=None, validation_alias="toolId", serialization_alias="toolId"
+    )
     """
     The opaque identity of this released tool version.
 
@@ -262,14 +274,18 @@ class ToolDefinition(BaseModel):
 
     Example: web_search
     """
-    toolkit_id: str | None = Field(None, alias="toolkitId")
+    toolkit_id: str | None = Field(
+        default=None, validation_alias="toolkitId", serialization_alias="toolkitId"
+    )
     """
     The ID of the provider that offers the tool. For a tool from one of your team's MCP servers it
     is that server's `serverRef`.
 
     Example: exa
     """
-    tool_slug: str | None = Field(None, alias="toolSlug")
+    tool_slug: str | None = Field(
+        default=None, validation_alias="toolSlug", serialization_alias="toolSlug"
+    )
     """
     The provider-qualified tool identifier `<toolkit_id>_<name>`. Treat it as opaque and pass it
     back verbatim.
@@ -289,13 +305,17 @@ class ToolDefinition(BaseModel):
     Example: Search the public web with Exa and return relevant results with normalized text
     snippets.
     """
-    input_schema: dict[str, Any] | None = Field(None, alias="inputSchema")
+    input_schema: dict[str, Any] | None = Field(
+        default=None, validation_alias="inputSchema", serialization_alias="inputSchema"
+    )
     """
     The JSON Schema the tool's arguments must satisfy.
 
     Example: {"type":"object","properties":{"query":{"type":"string"}},"required":["query"]}
     """
-    output_schema: dict[str, Any] | None = Field(None, alias="outputSchema")
+    output_schema: dict[str, Any] | None = Field(
+        default=None, validation_alias="outputSchema", serialization_alias="outputSchema"
+    )
     """
     The JSON Schema of the tool's result, when declared.
 
@@ -311,7 +331,9 @@ class ToolDefinition(BaseModel):
     """
     auth: ToolDefinitionAuth | None = None
     """Names the provider account the tool acts through and the scopes it requests."""
-    provider_kind: str | None = Field(None, alias="providerKind")
+    provider_kind: str | None = Field(
+        default=None, validation_alias="providerKind", serialization_alias="providerKind"
+    )
     """
     Classifies the provider: native, `managed_api`, `customer_mcp`, sandbox, or `byo_mcp` (one of
     your team's MCP servers).

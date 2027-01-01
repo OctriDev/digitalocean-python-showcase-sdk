@@ -195,8 +195,8 @@ async def genai_create_agent(
         description: A text description of the agent, not used in inference
         instruction: Agent instruction. Instructions help your agent to perform its job
             effectively. See [Write Effective Agent
-            Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-pr
-            actices/#agent-instructions) for best practices.
+            Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions)
+            for best practices.
         knowledge_base_uuid: Ids of the knowledge base(s) to attach to the agent
         mcp_servers: MCP (Model Context Protocol) servers to attach to the agent
         model_uuid: Identifier for the foundation model.
@@ -348,8 +348,8 @@ def genai_create_agent_sync(
         description: A text description of the agent, not used in inference
         instruction: Agent instruction. Instructions help your agent to perform its job
             effectively. See [Write Effective Agent
-            Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-pr
-            actices/#agent-instructions) for best practices.
+            Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions)
+            for best practices.
         knowledge_base_uuid: Ids of the knowledge base(s) to attach to the agent
         mcp_servers: MCP (Model Context Protocol) servers to attach to the agent
         model_uuid: Identifier for the foundation model.

@@ -124,25 +124,33 @@ class ToolAnnotations(BaseModel):
 
     Example: Web Search
     """
-    read_only_hint: bool | None = Field(None, alias="readOnlyHint")
+    read_only_hint: bool | None = Field(
+        default=None, validation_alias="readOnlyHint", serialization_alias="readOnlyHint"
+    )
     """
     The tool does not modify anything.
 
     Example: true
     """
-    idempotent_hint: bool | None = Field(None, alias="idempotentHint")
+    idempotent_hint: bool | None = Field(
+        default=None, validation_alias="idempotentHint", serialization_alias="idempotentHint"
+    )
     """
     Repeating a call with the same arguments has no additional effect.
 
     Example: true
     """
-    open_world_hint: bool | None = Field(None, alias="openWorldHint")
+    open_world_hint: bool | None = Field(
+        default=None, validation_alias="openWorldHint", serialization_alias="openWorldHint"
+    )
     """
     The tool interacts with external systems beyond the provider's own data.
 
     Example: true
     """
-    destructive_hint: bool | None = Field(None, alias="destructiveHint")
+    destructive_hint: bool | None = Field(
+        default=None, validation_alias="destructiveHint", serialization_alias="destructiveHint"
+    )
     """
     The tool may perform destructive updates.
 
@@ -451,7 +459,9 @@ class DockerCredentialsAuths(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     registry_digitalocean_com: DockerCredentialsAuthsRegistryDigitaloceanCom | None = Field(
-        None, alias="registry.digitalocean.com"
+        default=None,
+        validation_alias="registry.digitalocean.com",
+        serialization_alias="registry.digitalocean.com",
     )
 
 

@@ -13,12 +13,12 @@ import time
 import uuid
 from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Any, BinaryIO
 from urllib.parse import parse_qsl, quote, unquote_plus, urlencode
 
 import httpx
-from contextvars import ContextVar
 
 from ._client_config import (
     _ALWAYS_RETRYABLE_STATUSES,
@@ -34,6 +34,7 @@ from ._client_config import (
     _REDIRECT_STATUSES,
     _REQUEST_ID_HEADERS,
     _STREAM_SELECTORS,
+    ClientAuthConfig,
     ClientConfig,
     Middleware,
     MultipartPart,
@@ -65,6 +66,74 @@ from .errors import (
 )
 
 
+def _apply_default_headers(headers: dict[str, str]) -> None:
+    """Add the API's fixed headers that no operation, auth or option set."""
+    present = {name.lower() for name in headers}
+    if "user-agent" not in present:
+        headers["User-Agent"] = "octridev_digitalocean/1.0.0"
+
+
+# What an operation accepts: any of these sets of credentials.
+_USUAL_SCHEMES: tuple[set[str], ...] = ({"bearer_auth"},)
+
+_OTHER_SCHEMES: dict[str, tuple[set[str], ...]] = {
+    **dict.fromkeys(
+        [
+            "inference_create_chat_completion",
+            "inference_create_chat_completion_stream",
+            "inference_create_messages",
+            "inference_create_messages_stream",
+            "inference_create_embedding",
+            "agent_inference_create_chat_completion",
+            "agent_inference_create_chat_completion_stream",
+            "inference_create_image",
+            "inference_create_image_stream",
+            "inference_list_models",
+            "inference_create_systemone",
+            "inference_create_response",
+            "inference_create_response_stream",
+            "inference_create_async_invoke",
+            "inference_create_speech",
+            "inference_create_video",
+            "inference_get_video",
+            "inference_get_video_content",
+            "inference_create_batch_file",
+            "inference_create_batch",
+            "inference_list_batches",
+            "inference_get_batch",
+            "inference_get_batch_results",
+            "inference_cancel_batch",
+        ],
+        ({"inference_bearer_auth"},),
+    ),
+    **dict.fromkeys(
+        [
+            "domains_create_record",
+            "domains_delete_record",
+            "vpc_subnets_create",
+            "vpc_subnets_delete",
+        ],
+        (
+            {"bearer_auth"},
+            {"bearer_auth"},
+        ),
+    ),
+    **dict.fromkeys(["harness_post_trigger_webhook", "inference_upload_batch_file"], ()),
+}
+
+
+def _schemes_to_send(auth: ClientAuthConfig, operation_id: str) -> set[str]:
+    """The first set the operation accepts that is fully configured, or else all
+    that is configured."""
+    credentials = (
+        ("bearer_auth", auth.bearer_auth),
+        ("inference_bearer_auth", auth.inference_bearer_auth),
+    )
+    configured = {name for name, credential in credentials if credential}
+    accepted = _OTHER_SCHEMES.get(operation_id, _USUAL_SCHEMES)
+    return next((names for names in accepted if names <= configured), configured)
+
+
 async def _apply_auth(
     config: ClientConfig,
     headers: dict[str, str],
@@ -76,10 +145,11 @@ async def _apply_auth(
     if auth is None:
         return
     headers.update(auth.headers)
+    schemes = _schemes_to_send(auth, operation_id)
 
-    if auth.bearer_auth:
+    if auth.bearer_auth and "bearer_auth" in schemes:
         headers["Authorization"] = f"Bearer {auth.bearer_auth}"
-    if auth.inference_bearer_auth:
+    if auth.inference_bearer_auth and "inference_bearer_auth" in schemes:
         headers["Authorization"] = f"Bearer {auth.inference_bearer_auth}"
 
 
@@ -95,10 +165,11 @@ def _apply_auth_sync(
     if auth is None:
         return
     headers.update(auth.headers)
+    schemes = _schemes_to_send(auth, operation_id)
 
-    if auth.bearer_auth:
+    if auth.bearer_auth and "bearer_auth" in schemes:
         headers["Authorization"] = f"Bearer {auth.bearer_auth}"
-    if auth.inference_bearer_auth:
+    if auth.inference_bearer_auth and "inference_bearer_auth" in schemes:
         headers["Authorization"] = f"Bearer {auth.inference_bearer_auth}"
 
 
@@ -568,6 +639,7 @@ async def sdk_request(
         headers.update(options.get("headers", {}))
         if foreign:
             headers = _without_credential_headers(headers)
+        _apply_default_headers(headers)
         if has_body and not content_type.startswith("multipart/form-data"):
             # multipart: httpx sets Content-Type (with boundary) from files/data.
             headers["Content-Type"] = content_type
@@ -833,6 +905,7 @@ def sdk_request_sync(
         headers.update(options.get("headers", {}))
         if foreign:
             headers = _without_credential_headers(headers)
+        _apply_default_headers(headers)
         if has_body and not content_type.startswith("multipart/form-data"):
             # multipart: httpx sets Content-Type (with boundary) from files/data.
             headers["Content-Type"] = content_type

@@ -41,7 +41,7 @@ class SessionPolicy(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     default_action: Literal["allow", "ask", "deny"] | str | None = Field(
-        None, alias="defaultAction"
+        default=None, validation_alias="defaultAction", serialization_alias="defaultAction"
     )
     """
     Action for calls no rule matches. Empty means ask; otherwise this must be allow, ask, or deny.
@@ -57,7 +57,9 @@ class SessionNetwork(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    vpc_uuid: str | None = Field(None, alias="vpcUuid")
+    vpc_uuid: str | None = Field(
+        default=None, validation_alias="vpcUuid", serialization_alias="vpcUuid"
+    )
     """
     UUID of a VPC owned by your team, in a region that supports sessions.
 
@@ -136,7 +138,9 @@ class Session(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    session_urn: str | None = Field(None, alias="sessionUrn")
+    session_urn: str | None = Field(
+        default=None, validation_alias="sessionUrn", serialization_alias="sessionUrn"
+    )
     """
     Session URN, for example `do:managed_agent_session:<uuid>`.
 
@@ -148,7 +152,9 @@ class Session(BaseModel):
 
     Example: support-bot-alice
     """
-    actor_id: str | None = Field(None, alias="actorId")
+    actor_id: str | None = Field(
+        default=None, validation_alias="actorId", serialization_alias="actorId"
+    )
     """
     Empty when the session is not bound to an actor.
 
@@ -174,25 +180,33 @@ class Session(BaseModel):
     """
     insights: SessionInsights | None = None
     """Omitted when no explicit customer Insights choice was stored."""
-    agent_urn: str | None = Field(None, alias="agentUrn")
+    agent_urn: str | None = Field(
+        default=None, validation_alias="agentUrn", serialization_alias="agentUrn"
+    )
     """
     URN of the agent that started the session. Empty for sessions created through this API.
 
     Example:
     """
-    agent_name: str | None = Field(None, alias="agentName")
+    agent_name: str | None = Field(
+        default=None, validation_alias="agentName", serialization_alias="agentName"
+    )
     """
     Name of the agent that started the session. Empty for sessions created through this API.
 
     Example:
     """
-    created_at: DateTimeOrText | None = Field(None, alias="createdAt")
+    created_at: DateTimeOrText | None = Field(
+        default=None, validation_alias="createdAt", serialization_alias="createdAt"
+    )
     """
     When the session was created.
 
     Example: 2026-09-24T12:00:00Z
     """
-    updated_at: DateTimeOrText | None = Field(None, alias="updatedAt")
+    updated_at: DateTimeOrText | None = Field(
+        default=None, validation_alias="updatedAt", serialization_alias="updatedAt"
+    )
     """
     When the session was last modified.
 
@@ -217,7 +231,9 @@ class SessionCreate(BaseModel):
 
     Example: support-bot-alice
     """
-    actor_id: str | None = Field(None, alias="actorId")
+    actor_id: str | None = Field(
+        default=None, validation_alias="actorId", serialization_alias="actorId"
+    )
     """
     Optional actor binding: the user whose connections the session's tool calls use, matched against
     connection `user_id`. When set it must use the same alphabet as a connection's `user_id`,
