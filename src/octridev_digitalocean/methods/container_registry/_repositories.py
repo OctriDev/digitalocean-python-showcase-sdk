@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import TypeAlias
 
+from octridev_digitalocean._deprecated import deprecated
 from octridev_digitalocean._responses import read_response
 from octridev_digitalocean.client import (
     ClientConfig,
@@ -23,6 +24,7 @@ from octridev_digitalocean.validation import validate_range
 RegistryListRepositoriesError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_list_repositories(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -92,6 +94,7 @@ async def registry_list_repositories_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_list_repositories_sync(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -162,6 +165,7 @@ def registry_list_repositories_raw_sync(
 RegistryListRepositoryTagsError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_list_repository_tags(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -245,6 +249,7 @@ async def registry_list_repository_tags_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_list_repository_tags_sync(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -332,6 +337,7 @@ def registry_list_repository_tags_raw_sync(
 RegistryDeleteRepositoryTagError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_delete_repository_tag(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -400,6 +406,7 @@ async def registry_delete_repository_tag_raw(
     return SdkRawResponse(_resp, lambda response: None)
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_delete_repository_tag_sync(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,

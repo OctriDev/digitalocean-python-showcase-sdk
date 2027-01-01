@@ -156,8 +156,8 @@ async def kubernetes_destroy_associated_resources_selective(
 ) -> None:
     """To delete a Kubernetes cluster along with a subset of its associated resources, send
     a DELETE request to
-    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective
-    `. The JSON body of the request should include `load_balancers`, `volumes`, or
+    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`.
+    The JSON body of the request should include `load_balancers`, `volumes`, or
     `volume_snapshots` keys each set to an array of IDs for the associated resources to
     be destroyed. The IDs can be found by querying the cluster's associated resources
     endpoint. Any associated resource not included in the request will remain and
@@ -237,8 +237,8 @@ def kubernetes_destroy_associated_resources_selective_sync(
 ) -> None:
     """To delete a Kubernetes cluster along with a subset of its associated resources, send
     a DELETE request to
-    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective
-    `. The JSON body of the request should include `load_balancers`, `volumes`, or
+    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`.
+    The JSON body of the request should include `load_balancers`, `volumes`, or
     `volume_snapshots` keys each set to an array of IDs for the associated resources to
     be destroyed. The IDs can be found by querying the cluster's associated resources
     endpoint. Any associated resource not included in the request will remain and
@@ -316,9 +316,8 @@ async def kubernetes_destroy_associated_resources_dangerous(
 ) -> None:
     """To delete a Kubernetes cluster with all of its associated resources, send a DELETE
     request to
-    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous
-    `. A 204 status code with no body will be returned in response to a successful
-    request.
+    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`.
+    A 204 status code with no body will be returned in response to a successful request.
 
     Args:
         cluster_id: A unique ID that can be used to reference a Kubernetes cluster.
@@ -371,9 +370,8 @@ def kubernetes_destroy_associated_resources_dangerous_sync(
 ) -> None:
     """To delete a Kubernetes cluster with all of its associated resources, send a DELETE
     request to
-    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous
-    `. A 204 status code with no body will be returned in response to a successful
-    request.
+    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`.
+    A 204 status code with no body will be returned in response to a successful request.
 
     Args:
         cluster_id: A unique ID that can be used to reference a Kubernetes cluster.
@@ -433,21 +431,20 @@ async def kubernetes_get_kubeconfig(
     kubeconfig file uses token-based authentication for clusters supporting it, and
     certificate-based authentication otherwise. For a list of supported versions and
     more information, see "[How to Connect to a DigitalOcean Kubernetes
-    Cluster](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster
-    /)". To retrieve a kubeconfig file for use with a Kubernetes cluster, send a GET
-    request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig`. Clusters supporting
+    Cluster](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/)".
+    To retrieve a kubeconfig file for use with a Kubernetes cluster, send a GET request
+    to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig`. Clusters supporting
     token-based authentication may define an expiration by passing a duration in seconds
     as a query parameter to
-    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig?expiry_seconds=$DURATION_IN_SECO
-    NDS`. If not set or 0, then the token will have a 7 day expiry. The query parameter
-    has no impact for other kubeconfig types. Using an `sso` kubeconfig type requires
-    `doctl` to be installed to handle the client side of the OAuth2 flow. Kubernetes
-    Roles granted to a user are derived from that user's DigitalOcean role. Predefined
-    roles (Owner, Member, Modifier etc.) have an automatic mapping to Kubernetes roles.
-    Custom roles are not automatically mapped to any Kubernetes roles, and require
-    [additional
-    configuration](https://docs.digitalocean.com/products/kubernetes/how-to/set-up-custo
-    m-rolebindings/) by a cluster administrator.
+    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig?expiry_seconds=$DURATION_IN_SECONDS`.
+    If not set or 0, then the token will have a 7 day expiry. The query parameter has no
+    impact for other kubeconfig types. Using an `sso` kubeconfig type requires `doctl`
+    to be installed to handle the client side of the OAuth2 flow. Kubernetes Roles
+    granted to a user are derived from that user's DigitalOcean role. Predefined roles
+    (Owner, Member, Modifier etc.) have an automatic mapping to Kubernetes roles. Custom
+    roles are not automatically mapped to any Kubernetes roles, and require [additional
+    configuration](https://docs.digitalocean.com/products/kubernetes/how-to/set-up-custom-rolebindings/)
+    by a cluster administrator.
 
     Args:
         cluster_id: A unique ID that can be used to reference a Kubernetes cluster.
@@ -515,21 +512,20 @@ def kubernetes_get_kubeconfig_sync(
     kubeconfig file uses token-based authentication for clusters supporting it, and
     certificate-based authentication otherwise. For a list of supported versions and
     more information, see "[How to Connect to a DigitalOcean Kubernetes
-    Cluster](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster
-    /)". To retrieve a kubeconfig file for use with a Kubernetes cluster, send a GET
-    request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig`. Clusters supporting
+    Cluster](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/)".
+    To retrieve a kubeconfig file for use with a Kubernetes cluster, send a GET request
+    to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig`. Clusters supporting
     token-based authentication may define an expiration by passing a duration in seconds
     as a query parameter to
-    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig?expiry_seconds=$DURATION_IN_SECO
-    NDS`. If not set or 0, then the token will have a 7 day expiry. The query parameter
-    has no impact for other kubeconfig types. Using an `sso` kubeconfig type requires
-    `doctl` to be installed to handle the client side of the OAuth2 flow. Kubernetes
-    Roles granted to a user are derived from that user's DigitalOcean role. Predefined
-    roles (Owner, Member, Modifier etc.) have an automatic mapping to Kubernetes roles.
-    Custom roles are not automatically mapped to any Kubernetes roles, and require
-    [additional
-    configuration](https://docs.digitalocean.com/products/kubernetes/how-to/set-up-custo
-    m-rolebindings/) by a cluster administrator.
+    `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig?expiry_seconds=$DURATION_IN_SECONDS`.
+    If not set or 0, then the token will have a 7 day expiry. The query parameter has no
+    impact for other kubeconfig types. Using an `sso` kubeconfig type requires `doctl`
+    to be installed to handle the client side of the OAuth2 flow. Kubernetes Roles
+    granted to a user are derived from that user's DigitalOcean role. Predefined roles
+    (Owner, Member, Modifier etc.) have an automatic mapping to Kubernetes roles. Custom
+    roles are not automatically mapped to any Kubernetes roles, and require [additional
+    configuration](https://docs.digitalocean.com/products/kubernetes/how-to/set-up-custom-rolebindings/)
+    by a cluster administrator.
 
     Args:
         cluster_id: A unique ID that can be used to reference a Kubernetes cluster.

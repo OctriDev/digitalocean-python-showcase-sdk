@@ -48,7 +48,7 @@ class TracesTimeRange(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    from_: TracesTimeInstant = Field(alias="from")
+    from_: TracesTimeInstant = Field(validation_alias="from", serialization_alias="from")
     """A single point in time. Set `absolute` or `relative`; if both are set, `absolute` is used."""
     to: TracesTimeInstant
     """A single point in time. Set `absolute` or `relative`; if both are set, `absolute` is used."""
@@ -209,7 +209,9 @@ class TracesSearchRequest(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    time_range: TracesTimeRange = Field(alias="timeRange")
+    time_range: TracesTimeRange = Field(
+        validation_alias="timeRange", serialization_alias="timeRange"
+    )
     """
     An inclusive query time window. Both bounds are required, `from` must not be after `to`, and the
     window must not exceed 7 days (`168h`).
@@ -246,7 +248,9 @@ class TracesSearchRequest(BaseModel):
       ]
     }
     """
-    order_by: list[TracesOrderBy] | None = Field(None, alias="orderBy")
+    order_by: list[TracesOrderBy] | None = Field(
+        default=None, validation_alias="orderBy", serialization_alias="orderBy"
+    )
     """Sort clauses applied in order. Defaults to `started` descending."""
     pagination: TracesPaginationRequest | None = None
     """
@@ -271,7 +275,7 @@ class TracesTraceSummary(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    trace_id: str = Field(alias="traceId")
+    trace_id: str = Field(validation_alias="traceId", serialization_alias="traceId")
     """
     The trace identifier.
 
@@ -283,26 +287,34 @@ class TracesTraceSummary(BaseModel):
 
     Example: 2026-10-09T09:21:39.99Z
     """
-    service_name: str | None = Field(None, alias="serviceName")
+    service_name: str | None = Field(
+        default=None, validation_alias="serviceName", serialization_alias="serviceName"
+    )
     """
     The service that emitted the root span. Omitted when the root span has no service.name resource
     attribute.
 
     Example: checkout-api
     """
-    duration_ns: int | None = Field(None, alias="durationNs")
+    duration_ns: int | None = Field(
+        default=None, validation_alias="durationNs", serialization_alias="durationNs"
+    )
     """
     Wall-clock duration of the trace in nanoseconds.
 
     Example: 10000000
     """
-    span_count: int | None = Field(None, alias="spanCount")
+    span_count: int | None = Field(
+        default=None, validation_alias="spanCount", serialization_alias="spanCount"
+    )
     """
     The number of spans in the trace.
 
     Example: 1
     """
-    error_count: int | None = Field(None, alias="errorCount")
+    error_count: int | None = Field(
+        default=None, validation_alias="errorCount", serialization_alias="errorCount"
+    )
     """
     The number of spans in the trace with an `Error` status code. Omitted when zero.
 
@@ -315,7 +327,9 @@ class TracesTraceSummary(BaseModel):
 
     Example: Ok
     """
-    span_names: list[str] | None = Field(None, alias="spanNames")
+    span_names: list[str] | None = Field(
+        default=None, validation_alias="spanNames", serialization_alias="spanNames"
+    )
     """
     The distinct span names present in the trace.
 
@@ -334,7 +348,7 @@ class TracesPaginationResponse(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    has_more: bool = Field(alias="hasMore")
+    has_more: bool = Field(validation_alias="hasMore", serialization_alias="hasMore")
     """
     Whether more results matched the query than were returned.
 
@@ -368,37 +382,45 @@ class TracesSpanRecord(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    trace_id: str = Field(alias="traceId")
+    trace_id: str = Field(validation_alias="traceId", serialization_alias="traceId")
     """
     The trace this span belongs to.
 
     Example: 7b0b4e56abab38362b24e5498eb9ec64
     """
-    span_id: str = Field(alias="spanId")
+    span_id: str = Field(validation_alias="spanId", serialization_alias="spanId")
     """
     The span identifier.
 
     Example: e7867486e45cda47
     """
-    parent_span_id: str | None = Field(None, alias="parentSpanId")
+    parent_span_id: str | None = Field(
+        default=None, validation_alias="parentSpanId", serialization_alias="parentSpanId"
+    )
     """
     The parent span identifier. Omitted for the root span.
 
     Example: a2fb4a1d1a96d312
     """
-    start_time: DateTimeOrText | None = Field(None, alias="startTime")
+    start_time: DateTimeOrText | None = Field(
+        default=None, validation_alias="startTime", serialization_alias="startTime"
+    )
     """
     The span start time.
 
     Example: 2026-10-09T06:44:37Z
     """
-    end_time: DateTimeOrText | None = Field(None, alias="endTime")
+    end_time: DateTimeOrText | None = Field(
+        default=None, validation_alias="endTime", serialization_alias="endTime"
+    )
     """
     The span end time.
 
     Example: 2026-10-09T06:44:39Z
     """
-    duration_ns: int | None = Field(None, alias="durationNs")
+    duration_ns: int | None = Field(
+        default=None, validation_alias="durationNs", serialization_alias="durationNs"
+    )
     """
     Span duration in nanoseconds.
 
@@ -416,19 +438,25 @@ class TracesSpanRecord(BaseModel):
 
     Example: Server
     """
-    status_code: str | None = Field(None, alias="statusCode")
+    status_code: str | None = Field(
+        default=None, validation_alias="statusCode", serialization_alias="statusCode"
+    )
     """
     The OpenTelemetry span status code as a string: `Unset`, `Ok`, or `Error`.
 
     Example: Error
     """
-    status_message: str | None = Field(None, alias="statusMessage")
+    status_message: str | None = Field(
+        default=None, validation_alias="statusMessage", serialization_alias="statusMessage"
+    )
     """
     The status description. Omitted when empty.
 
     Example: upstream timeout
     """
-    service_name: str | None = Field(None, alias="serviceName")
+    service_name: str | None = Field(
+        default=None, validation_alias="serviceName", serialization_alias="serviceName"
+    )
     """
     The service that emitted the span. Omitted when the span has no service.name resource attribute.
 
@@ -461,7 +489,9 @@ class TracesTraceResponse(BaseModel, SdkResource):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    trace_id: str | None = Field(None, alias="traceId")
+    trace_id: str | None = Field(
+        default=None, validation_alias="traceId", serialization_alias="traceId"
+    )
     """
     The trace identifier.
 

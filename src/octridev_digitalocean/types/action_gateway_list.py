@@ -43,7 +43,9 @@ class ListMcpServersResponse(BaseModel, SdkResource):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    mcp_servers: list[McpServer] | None = Field(None, alias="mcpServers")
+    mcp_servers: list[McpServer] | None = Field(
+        default=None, validation_alias="mcpServers", serialization_alias="mcpServers"
+    )
     """Servers sorted by `serverRef`."""
 
     def __iter__(self) -> Iterator[McpServer]:  # type: ignore[override]

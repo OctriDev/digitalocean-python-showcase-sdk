@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import TypeAlias
 
+from octridev_digitalocean._deprecated import deprecated
 from octridev_digitalocean._responses import read_response
 from octridev_digitalocean.client import (
     ClientConfig,
@@ -23,6 +24,7 @@ from octridev_digitalocean.validation import validate_range
 RegistryListRepositoryManifestsError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_list_repository_manifests(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -111,6 +113,7 @@ async def registry_list_repository_manifests_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_list_repository_manifests_sync(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -200,6 +203,7 @@ def registry_list_repository_manifests_raw_sync(
 RegistryDeleteRepositoryManifestError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_delete_repository_manifest(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -211,9 +215,9 @@ async def registry_delete_repository_manifest(
     """**Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint
     instead.** To delete a container repository manifest by digest, send a DELETE
     request to
-    `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`
-    . Note that if your repository name contains `/` characters, it must be URL-encoded
-    in the request URL. For example, to delete
+    `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`.
+    Note that if your repository name contains `/` characters, it must be URL-encoded in
+    the request URL. For example, to delete
     `registry.digitalocean.com/example/my/repo@sha256:abcd`, the path would be
     `/v2/registry/example/repositories/my%2Frepo/digests/sha256:abcd`. A successful
     request will receive a 204 status code with no body in response. This indicates that
@@ -273,6 +277,7 @@ async def registry_delete_repository_manifest_raw(
     return SdkRawResponse(_resp, lambda response: None)
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_delete_repository_manifest_sync(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -284,9 +289,9 @@ def registry_delete_repository_manifest_sync(
     """**Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint
     instead.** To delete a container repository manifest by digest, send a DELETE
     request to
-    `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`
-    . Note that if your repository name contains `/` characters, it must be URL-encoded
-    in the request URL. For example, to delete
+    `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`.
+    Note that if your repository name contains `/` characters, it must be URL-encoded in
+    the request URL. For example, to delete
     `registry.digitalocean.com/example/my/repo@sha256:abcd`, the path would be
     `/v2/registry/example/repositories/my%2Frepo/digests/sha256:abcd`. A successful
     request will receive a 204 status code with no body in response. This indicates that

@@ -253,7 +253,9 @@ class MetricsData(BaseModel):
 
     result: list[MetricsResult]
     """Result of query."""
-    result_type: Literal["matrix"] | str = Field(alias="resultType")
+    result_type: Literal["matrix"] | str = Field(
+        validation_alias="resultType", serialization_alias="resultType"
+    )
     """Example: matrix"""
 
     @model_validator(mode="before")

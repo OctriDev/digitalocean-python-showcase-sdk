@@ -7,9 +7,9 @@ import base64
 import datetime
 import re
 from collections.abc import Callable, Mapping, Sequence
+from contextvars import ContextVar
 from urllib.parse import urlparse
 
-from contextvars import ContextVar
 from pydantic import BaseModel, ValidationError, ValidatorFunctionWrapHandler, WrapValidator
 
 from ._client_config import _wire_scalar
@@ -42,7 +42,7 @@ def _known_and_missing(result: object, value: object) -> tuple[int, int]:
     if isinstance(result, BaseModel) and isinstance(value, dict):
         fields = type(result).model_fields
         for name in result.model_fields_set & fields.keys():
-            key = name if name in value else fields[name].alias
+            key = name if name in value else fields[name].validation_alias
             if key in value:
                 known += 1
                 pairs.append((getattr(result, name), value[key]))

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import Literal, TypeAlias
 
+from octridev_digitalocean._deprecated import deprecated
 from octridev_digitalocean._responses import read_response
 from octridev_digitalocean.client import (
     ClientConfig,
@@ -21,6 +22,7 @@ from octridev_digitalocean.types import ApiError, SubscriptionResponse
 RegistryGetSubscriptionError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_get_subscription(
     _client_config: ClientConfig | SdkNamespace,
     *,
@@ -64,6 +66,7 @@ async def registry_get_subscription_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_get_subscription_sync(
     _client_config: ClientConfig | SdkNamespace,
     *,
@@ -110,6 +113,7 @@ def registry_get_subscription_raw_sync(
 RegistryUpdateSubscriptionError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_update_subscription(
     _client_config: ClientConfig | SdkNamespace,
     tier_slug: Literal["starter", "basic", "professional"] | str | None = None,
@@ -167,6 +171,7 @@ async def registry_update_subscription_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_update_subscription_sync(
     _client_config: ClientConfig | SdkNamespace,
     tier_slug: Literal["starter", "basic", "professional"] | str | None = None,

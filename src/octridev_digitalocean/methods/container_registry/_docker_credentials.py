@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import TypeAlias
 
+from octridev_digitalocean._deprecated import deprecated
 from octridev_digitalocean._responses import read_response
 from octridev_digitalocean.client import (
     ClientConfig,
@@ -22,6 +23,7 @@ from octridev_digitalocean.validation import validate_range
 RegistryGetDockerCredentialsError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_get_docker_credentials(
     _client_config: ClientConfig | SdkNamespace,
     expiry_seconds: int | None = None,
@@ -99,6 +101,7 @@ async def registry_get_docker_credentials_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_get_docker_credentials_sync(
     _client_config: ClientConfig | SdkNamespace,
     expiry_seconds: int | None = None,

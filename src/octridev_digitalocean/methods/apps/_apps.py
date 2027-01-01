@@ -167,8 +167,7 @@ async def apps_create(
 ) -> AppResponse:
     """Create a new app by submitting an app specification. For documentation on app
     specifications (`AppSpec` objects), please refer to [the product
-    documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spe
-    c/).
+    documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spec/).
 
     Args:
         spec: The desired configuration of an application.
@@ -223,8 +222,7 @@ def apps_create_sync(
 ) -> AppResponse:
     """Create a new app by submitting an app specification. For documentation on app
     specifications (`AppSpec` objects), please refer to [the product
-    documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spe
-    c/).
+    documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spec/).
 
     Args:
         spec: The desired configuration of an application.
@@ -484,8 +482,7 @@ async def apps_update(
 ) -> AppResponse:
     """Update an existing app by submitting a new app specification. For documentation on
     app specifications (`AppSpec` objects), please refer to [the product
-    documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spe
-    c/).
+    documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spec/).
 
     Args:
         id: The ID of the app
@@ -548,8 +545,7 @@ def apps_update_sync(
 ) -> AppResponse:
     """Update an existing app by submitting a new app specification. For documentation on
     app specifications (`AppSpec` objects), please refer to [the product
-    documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spe
-    c/).
+    documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spec/).
 
     Args:
         id: The ID of the app

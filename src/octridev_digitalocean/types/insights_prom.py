@@ -38,7 +38,7 @@ class PromError(BaseModel):
     """Example: error"""
     error_type: (
         Literal["bad_data", "internal", "timeout", "canceled", "execution", "unavailable"] | str
-    ) = Field(alias="errorType")
+    ) = Field(validation_alias="errorType", serialization_alias="errorType")
     """
     Prometheus error category.
 
@@ -61,7 +61,9 @@ class PromError(BaseModel):
 class PromMatrixData(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
-    result_type: Literal["matrix"] | str = Field(alias="resultType")
+    result_type: Literal["matrix"] | str = Field(
+        validation_alias="resultType", serialization_alias="resultType"
+    )
     """Example: matrix"""
     result: list[PromMatrixSample]
     """
@@ -190,7 +192,9 @@ class PromMatrixSample(BaseModel):
 class PromQueryData(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
-    result_type: Literal["vector", "matrix", "scalar", "string"] | str = Field(alias="resultType")
+    result_type: Literal["vector", "matrix", "scalar", "string"] | str = Field(
+        validation_alias="resultType", serialization_alias="resultType"
+    )
     """Example: vector"""
     result: (
         Annotated[list[PromVectorSample], UnionMember]

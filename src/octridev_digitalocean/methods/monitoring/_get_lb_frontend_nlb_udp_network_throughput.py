@@ -386,8 +386,7 @@ async def monitoring_get_lb_frontend_tls_connections_exceeding_rate_limit(
 ) -> Metrics:
     """To retrieve frontend closed TLS connections for exceeded rate limit for a given load
     balancer, send a GET request to
-    `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`
-    .
+    `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
 
     Args:
         lb_id: A unique identifier for a load balancer.
@@ -446,8 +445,7 @@ def monitoring_get_lb_frontend_tls_connections_exceeding_rate_limit_sync(
 ) -> Metrics:
     """To retrieve frontend closed TLS connections for exceeded rate limit for a given load
     balancer, send a GET request to
-    `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`
-    .
+    `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
 
     Args:
         lb_id: A unique identifier for a load balancer.

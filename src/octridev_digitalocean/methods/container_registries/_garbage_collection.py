@@ -141,19 +141,19 @@ async def registries_run_garbage_collection(
     data) after deleting one or more manifests from a repository. If there are no
     unreferenced blobs resulting from the deletion of one or more manifests, garbage
     collection is effectively a noop. [See here for more
-    information](https://docs.digitalocean.com/products/container-registry/how-to/clean-
-    up-container-registry/) about how and why you should clean up your container
-    registry periodically. To request a garbage collection run on your registry, send a
-    POST request to `/v2/registries/$REGISTRY_NAME/garbage-collection`. This will
-    initiate the following sequence of events on your registry. * Set the registry to
-    read-only mode, meaning no further write-scoped JWTs will be issued to registry
-    clients. Existing write-scoped JWTs will continue to work until they expire which
-    can take up to 15 minutes. * Wait until all existing write-scoped JWTs have expired.
-    * Scan all registry manifests to determine which blobs are unreferenced. * Delete
-    all unreferenced blobs from the registry. * Record the number of blobs deleted and
-    bytes freed, mark the garbage collection status as `success`. * Remove the read-only
-    mode restriction from the registry, meaning write-scoped JWTs will once again be
-    issued to registry clients.
+    information](https://docs.digitalocean.com/products/container-registry/how-to/clean-up-container-registry/)
+    about how and why you should clean up your container registry periodically. To
+    request a garbage collection run on your registry, send a POST request to
+    `/v2/registries/$REGISTRY_NAME/garbage-collection`. This will initiate the following
+    sequence of events on your registry. * Set the registry to read-only mode, meaning
+    no further write-scoped JWTs will be issued to registry clients. Existing
+    write-scoped JWTs will continue to work until they expire which can take up to 15
+    minutes. * Wait until all existing write-scoped JWTs have expired. * Scan all
+    registry manifests to determine which blobs are unreferenced. * Delete all
+    unreferenced blobs from the registry. * Record the number of blobs deleted and bytes
+    freed, mark the garbage collection status as `success`. * Remove the read-only mode
+    restriction from the registry, meaning write-scoped JWTs will once again be issued
+    to registry clients.
 
     Args:
         registry_name: The name of a container registry.
@@ -210,19 +210,19 @@ def registries_run_garbage_collection_sync(
     data) after deleting one or more manifests from a repository. If there are no
     unreferenced blobs resulting from the deletion of one or more manifests, garbage
     collection is effectively a noop. [See here for more
-    information](https://docs.digitalocean.com/products/container-registry/how-to/clean-
-    up-container-registry/) about how and why you should clean up your container
-    registry periodically. To request a garbage collection run on your registry, send a
-    POST request to `/v2/registries/$REGISTRY_NAME/garbage-collection`. This will
-    initiate the following sequence of events on your registry. * Set the registry to
-    read-only mode, meaning no further write-scoped JWTs will be issued to registry
-    clients. Existing write-scoped JWTs will continue to work until they expire which
-    can take up to 15 minutes. * Wait until all existing write-scoped JWTs have expired.
-    * Scan all registry manifests to determine which blobs are unreferenced. * Delete
-    all unreferenced blobs from the registry. * Record the number of blobs deleted and
-    bytes freed, mark the garbage collection status as `success`. * Remove the read-only
-    mode restriction from the registry, meaning write-scoped JWTs will once again be
-    issued to registry clients.
+    information](https://docs.digitalocean.com/products/container-registry/how-to/clean-up-container-registry/)
+    about how and why you should clean up your container registry periodically. To
+    request a garbage collection run on your registry, send a POST request to
+    `/v2/registries/$REGISTRY_NAME/garbage-collection`. This will initiate the following
+    sequence of events on your registry. * Set the registry to read-only mode, meaning
+    no further write-scoped JWTs will be issued to registry clients. Existing
+    write-scoped JWTs will continue to work until they expire which can take up to 15
+    minutes. * Wait until all existing write-scoped JWTs have expired. * Scan all
+    registry manifests to determine which blobs are unreferenced. * Delete all
+    unreferenced blobs from the registry. * Record the number of blobs deleted and bytes
+    freed, mark the garbage collection status as `success`. * Remove the read-only mode
+    restriction from the registry, meaning write-scoped JWTs will once again be issued
+    to registry clients.
 
     Args:
         registry_name: The name of a container registry.

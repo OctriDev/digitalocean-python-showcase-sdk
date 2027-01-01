@@ -81,8 +81,8 @@ async def genai_update_agent(
         description: Agent description
         instruction: Agent instruction. Instructions help your agent to perform its job
             effectively. See [Write Effective Agent
-            Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-pr
-            actices/#agent-instructions) for best practices.
+            Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions)
+            for best practices.
         k: How many results should be considered from an attached knowledge base
         max_tokens: Specifies the maximum number of tokens the model can process in a single
             input or output, set as a number between 1 and 512. This determines the length of
@@ -289,8 +289,8 @@ def genai_update_agent_sync(
         description: Agent description
         instruction: Agent instruction. Instructions help your agent to perform its job
             effectively. See [Write Effective Agent
-            Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-pr
-            actices/#agent-instructions) for best practices.
+            Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions)
+            for best practices.
         k: How many results should be considered from an attached knowledge base
         max_tokens: Specifies the maximum number of tokens the model can process in a single
             input or output, set as a number between 1 and 512. This determines the length of

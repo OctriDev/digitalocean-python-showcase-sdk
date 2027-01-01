@@ -44,7 +44,7 @@ class LogsTimeRange(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    from_: LogsTimeInstant = Field(alias="from")
+    from_: LogsTimeInstant = Field(validation_alias="from", serialization_alias="from")
     """A single point in time. Exactly one value form is set per message."""
     to: LogsTimeInstant
     """A single point in time. Exactly one value form is set per message."""
@@ -205,9 +205,15 @@ class LogsFilterExpression(BaseModel):
 
     condition: LogsFilterCondition | None = None
     """A single field comparison in a logs filter expression."""
-    and_: LogsFilterExpressionAnd | None = Field(None, alias="and")
-    or_: LogsFilterExpressionOr | None = Field(None, alias="or")
-    not_: LogsFilterExpression | None = Field(None, alias="not")
+    and_: LogsFilterExpressionAnd | None = Field(
+        default=None, validation_alias="and", serialization_alias="and"
+    )
+    or_: LogsFilterExpressionOr | None = Field(
+        default=None, validation_alias="or", serialization_alias="or"
+    )
+    not_: LogsFilterExpression | None = Field(
+        default=None, validation_alias="not", serialization_alias="not"
+    )
     """A boolean filter tree for logs queries. Exactly one node is set per message."""
     text_search: LogsFilterExpressionTextSearch | None = None
     """A substring search across the log body, service name, and resource URN."""

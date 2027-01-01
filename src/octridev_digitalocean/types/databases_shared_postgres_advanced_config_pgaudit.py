@@ -299,7 +299,11 @@ class PostgresAdvancedConfig(BaseModel):
 
     Example: 16
     """
-    pg_partman_bgw_role: str | None = Field(None, alias="pg_partman_bgw.role")
+    pg_partman_bgw_role: str | None = Field(
+        default=None,
+        validation_alias="pg_partman_bgw.role",
+        serialization_alias="pg_partman_bgw.role",
+    )
     """
     Controls which role to use for pg_partman's scheduled background tasks. Must consist of
     alpha-numeric characters, dots, underscores, or dashes. May not start with dash or dot. Maximum
@@ -307,14 +311,20 @@ class PostgresAdvancedConfig(BaseModel):
 
     Example: myrolename
     """
-    pg_partman_bgw_interval: int | None = Field(None, alias="pg_partman_bgw.interval")
+    pg_partman_bgw_interval: int | None = Field(
+        default=None,
+        validation_alias="pg_partman_bgw.interval",
+        serialization_alias="pg_partman_bgw.interval",
+    )
     """
     Sets the time interval to run pg_partman's scheduled tasks.
 
     Example: 3600
     """
     pg_stat_statements_track: Literal["all", "top", "none"] | str | None = Field(
-        None, alias="pg_stat_statements.track"
+        default=None,
+        validation_alias="pg_stat_statements.track",
+        serialization_alias="pg_stat_statements.track",
     )
     """
     Controls which statements are counted. Specify 'top' to track top-level statements (those issued

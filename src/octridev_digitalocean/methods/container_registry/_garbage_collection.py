@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import Literal, TypeAlias
 
+from octridev_digitalocean._deprecated import deprecated
 from octridev_digitalocean._responses import read_response
 from octridev_digitalocean.client import (
     ClientConfig,
@@ -22,6 +23,7 @@ from octridev_digitalocean.types import ApiError, GarbageCollectionResponse
 RegistryRunGarbageCollectionError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_run_garbage_collection(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -40,14 +42,14 @@ async def registry_run_garbage_collection(
     manifest data) after deleting one or more manifests from a repository. If there are
     no unreferenced blobs resulting from the deletion of one or more manifests, garbage
     collection is effectively a noop. [See here for more
-    information](https://docs.digitalocean.com/products/container-registry/how-to/clean-
-    up-container-registry/) about how and why you should clean up your container
-    registry periodically. To request a garbage collection run on your registry, send a
-    POST request to `/v2/registry/$REGISTRY_NAME/garbage-collection`. This will initiate
-    the following sequence of events on your registry. * Set the registry to read-only
-    mode, meaning no further write-scoped JWTs will be issued to registry clients.
-    Existing write-scoped JWTs will continue to work until they expire which can take up
-    to 15 minutes. * Wait until all existing write-scoped JWTs have expired. * Scan all
+    information](https://docs.digitalocean.com/products/container-registry/how-to/clean-up-container-registry/)
+    about how and why you should clean up your container registry periodically. To
+    request a garbage collection run on your registry, send a POST request to
+    `/v2/registry/$REGISTRY_NAME/garbage-collection`. This will initiate the following
+    sequence of events on your registry. * Set the registry to read-only mode, meaning
+    no further write-scoped JWTs will be issued to registry clients. Existing
+    write-scoped JWTs will continue to work until they expire which can take up to 15
+    minutes. * Wait until all existing write-scoped JWTs have expired. * Scan all
     registry manifests to determine which blobs are unreferenced. * Delete all
     unreferenced blobs from the registry. * Record the number of blobs deleted and bytes
     freed, mark the garbage collection status as `success`. * Remove the read-only mode
@@ -108,6 +110,7 @@ async def registry_run_garbage_collection_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_run_garbage_collection_sync(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -126,14 +129,14 @@ def registry_run_garbage_collection_sync(
     manifest data) after deleting one or more manifests from a repository. If there are
     no unreferenced blobs resulting from the deletion of one or more manifests, garbage
     collection is effectively a noop. [See here for more
-    information](https://docs.digitalocean.com/products/container-registry/how-to/clean-
-    up-container-registry/) about how and why you should clean up your container
-    registry periodically. To request a garbage collection run on your registry, send a
-    POST request to `/v2/registry/$REGISTRY_NAME/garbage-collection`. This will initiate
-    the following sequence of events on your registry. * Set the registry to read-only
-    mode, meaning no further write-scoped JWTs will be issued to registry clients.
-    Existing write-scoped JWTs will continue to work until they expire which can take up
-    to 15 minutes. * Wait until all existing write-scoped JWTs have expired. * Scan all
+    information](https://docs.digitalocean.com/products/container-registry/how-to/clean-up-container-registry/)
+    about how and why you should clean up your container registry periodically. To
+    request a garbage collection run on your registry, send a POST request to
+    `/v2/registry/$REGISTRY_NAME/garbage-collection`. This will initiate the following
+    sequence of events on your registry. * Set the registry to read-only mode, meaning
+    no further write-scoped JWTs will be issued to registry clients. Existing
+    write-scoped JWTs will continue to work until they expire which can take up to 15
+    minutes. * Wait until all existing write-scoped JWTs have expired. * Scan all
     registry manifests to determine which blobs are unreferenced. * Delete all
     unreferenced blobs from the registry. * Record the number of blobs deleted and bytes
     freed, mark the garbage collection status as `success`. * Remove the read-only mode
@@ -198,6 +201,7 @@ def registry_run_garbage_collection_raw_sync(
 RegistryGetGarbageCollectionError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_get_garbage_collection(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -253,6 +257,7 @@ async def registry_get_garbage_collection_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_get_garbage_collection_sync(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -312,6 +317,7 @@ def registry_get_garbage_collection_raw_sync(
 RegistryUpdateGarbageCollectionError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_update_garbage_collection(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,
@@ -383,6 +389,7 @@ async def registry_update_garbage_collection_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_update_garbage_collection_sync(
     _client_config: ClientConfig | SdkNamespace,
     registry_name: str,

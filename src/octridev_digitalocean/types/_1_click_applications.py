@@ -57,7 +57,9 @@ class OneClicksCreate(BaseModel):
 class OneClicksAll(BaseModel, SdkResource):
     model_config = ConfigDict(populate_by_name=True)
 
-    value_1_clicks: list[OneClicks] | None = Field(None, alias="1_clicks")
+    value_1_clicks: list[OneClicks] | None = Field(
+        default=None, validation_alias="1_clicks", serialization_alias="1_clicks"
+    )
 
     def __iter__(self) -> Iterator[OneClicks]:  # type: ignore[override]
         """The items of this page."""

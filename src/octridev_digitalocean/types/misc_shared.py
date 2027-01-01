@@ -20,7 +20,7 @@ class McpServerCreate(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True)
 
-    server_ref: str = Field(alias="serverRef")
+    server_ref: str = Field(validation_alias="serverRef", serialization_alias="serverRef")
     """
     Identifier for the server, unique within your team. Must match `^`[a-z]``[a-z0-9-]`{0,63}$`.
 
@@ -40,7 +40,9 @@ class McpServerCreate(BaseModel):
     Example: streamable_http
     """
     credential_ref_source: Literal["none", "secret", "connection"] | str | None = Field(
-        None, alias="credentialRefSource"
+        default=None,
+        validation_alias="credentialRefSource",
+        serialization_alias="credentialRefSource",
     )
     """
     How requests to the server authenticate: none (the default), secret, or connection. With secret,
@@ -55,7 +57,9 @@ class McpServerCreate(BaseModel):
 
     Example: Internal documentation search.
     """
-    credential_ref: str | None = Field(None, alias="credentialRef")
+    credential_ref: str | None = Field(
+        default=None, validation_alias="credentialRef", serialization_alias="credentialRef"
+    )
     """
     For `credentialRefSource` secret: a reference to a secret your team stores with DigitalOcean.
     Must match `^`[A-Za-z0-9]``[A-Za-z0-9:/_.-]`{0,254}$`. Set exactly one of `credentialRef` and

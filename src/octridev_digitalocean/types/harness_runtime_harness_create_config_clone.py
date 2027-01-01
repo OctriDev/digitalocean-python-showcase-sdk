@@ -286,7 +286,7 @@ class ValidationResult(BaseModel, SdkResource):
     Example: true
     """
     default_action: Literal["allow", "ask", "deny"] | str | None = Field(
-        None, alias="defaultAction"
+        default=None, validation_alias="defaultAction", serialization_alias="defaultAction"
     )
     """
     Catch-all disposition AS SHIPPED (after unverified allow→ask downgrade). When
@@ -297,7 +297,11 @@ class ValidationResult(BaseModel, SdkResource):
     """
     default_action_verdict: (
         Literal["exact", "degraded", "unsupported", "unverified"] | str | None
-    ) = Field(None, alias="defaultActionVerdict")
+    ) = Field(
+        default=None,
+        validation_alias="defaultActionVerdict",
+        serialization_alias="defaultActionVerdict",
+    )
     """
     exact — agent can enforce the catch-all as written; degraded — agent cannot enforce the
     requested defaultAction (warn-only; shipped value unchanged); omitted when no descriptor was
@@ -306,7 +310,9 @@ class ValidationResult(BaseModel, SdkResource):
     Example: exact
     """
     default_action_rendered: Literal["allow", "ask", "deny"] | str | None = Field(
-        None, alias="defaultActionRendered"
+        default=None,
+        validation_alias="defaultActionRendered",
+        serialization_alias="defaultActionRendered",
     )
     """
     Disposition the agent will actually enforce as the catch-all: equals defaultAction when exact;
@@ -314,7 +320,11 @@ class ValidationResult(BaseModel, SdkResource):
 
     Example: allow
     """
-    default_action_reason: str | None = Field(None, alias="defaultActionReason")
+    default_action_reason: str | None = Field(
+        default=None,
+        validation_alias="defaultActionReason",
+        serialization_alias="defaultActionReason",
+    )
     """
     Human-readable explanation when defaultActionVerdict is degraded.
 

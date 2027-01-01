@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import Literal, TypeAlias
 
+from octridev_digitalocean._deprecated import deprecated
 from octridev_digitalocean._responses import read_response
 from octridev_digitalocean.client import (
     ClientConfig,
@@ -22,6 +23,7 @@ from octridev_digitalocean.validation import validate_length, validate_pattern
 RegistryGetError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_get(
     _client_config: ClientConfig | SdkNamespace,
     *,
@@ -67,6 +69,7 @@ async def registry_get_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_get_sync(
     _client_config: ClientConfig | SdkNamespace,
     *,
@@ -115,6 +118,7 @@ def registry_get_raw_sync(
 RegistryCreateError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_create(
     _client_config: ClientConfig | SdkNamespace,
     name: str,
@@ -181,6 +185,7 @@ async def registry_create_raw(
     )
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_create_sync(
     _client_config: ClientConfig | SdkNamespace,
     name: str,
@@ -248,6 +253,7 @@ def registry_create_raw_sync(
 RegistryDeleteError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_delete(
     _client_config: ClientConfig | SdkNamespace,
     *,
@@ -292,6 +298,7 @@ async def registry_delete_raw(
     return SdkRawResponse(_resp, lambda response: None)
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_delete_sync(
     _client_config: ClientConfig | SdkNamespace,
     *,

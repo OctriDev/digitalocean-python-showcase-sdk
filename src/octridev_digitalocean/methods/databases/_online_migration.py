@@ -154,10 +154,8 @@ async def databases_update_online_migration(
     and Valkey clusters. If the existing database is continuously being written to, the
     migration process will continue for up to two weeks unless it is manually stopped.
     Online migration is only available for
-    [MySQL](https://docs.digitalocean.com/products/databases/mysql/how-to/migrate/#:~:te
-    xt=To%20migrate%20a%20MySQL%20database,then%20select%20Set%20Up%20Migration),
-    [PostgreSQL](https://docs.digitalocean.com/products/databases/postgresql/how-to/migr
-    ate/),
+    [MySQL](https://docs.digitalocean.com/products/databases/mysql/how-to/migrate/#:~:text=To%20migrate%20a%20MySQL%20database,then%20select%20Set%20Up%20Migration),
+    [PostgreSQL](https://docs.digitalocean.com/products/databases/postgresql/how-to/migrate/),
     [Caching](https://docs.digitalocean.com/products/databases/redis/how-to/migrate/),
     and
     [Valkey](https://docs.digitalocean.com/products/databases/valkey/how-to/migrate/)
@@ -245,10 +243,8 @@ def databases_update_online_migration_sync(
     and Valkey clusters. If the existing database is continuously being written to, the
     migration process will continue for up to two weeks unless it is manually stopped.
     Online migration is only available for
-    [MySQL](https://docs.digitalocean.com/products/databases/mysql/how-to/migrate/#:~:te
-    xt=To%20migrate%20a%20MySQL%20database,then%20select%20Set%20Up%20Migration),
-    [PostgreSQL](https://docs.digitalocean.com/products/databases/postgresql/how-to/migr
-    ate/),
+    [MySQL](https://docs.digitalocean.com/products/databases/mysql/how-to/migrate/#:~:text=To%20migrate%20a%20MySQL%20database,then%20select%20Set%20Up%20Migration),
+    [PostgreSQL](https://docs.digitalocean.com/products/databases/postgresql/how-to/migrate/),
     [Caching](https://docs.digitalocean.com/products/databases/redis/how-to/migrate/),
     and
     [Valkey](https://docs.digitalocean.com/products/databases/valkey/how-to/migrate/)

@@ -167,7 +167,7 @@ class Permissions(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     default_action: Literal["allow", "ask", "deny"] | str | None = Field(
-        None, alias="defaultAction"
+        default=None, validation_alias="defaultAction", serialization_alias="defaultAction"
     )
     """
     Disposition for tool calls that match no rule. Defaults to "ask" when omitted.

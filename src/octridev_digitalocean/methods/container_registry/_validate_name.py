@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from typing import TypeAlias
 
+from octridev_digitalocean._deprecated import deprecated
 from octridev_digitalocean.client import (
     ClientConfig,
     RequestOptions,
@@ -19,6 +20,7 @@ from octridev_digitalocean.validation import validate_length, validate_pattern
 RegistryValidateNameError: TypeAlias = ApiError
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 async def registry_validate_name(
     _client_config: ClientConfig | SdkNamespace,
     name: str,
@@ -74,6 +76,7 @@ async def registry_validate_name_raw(
     return SdkRawResponse(_resp, lambda response: None)
 
 
+@deprecated("This operation is deprecated and may be removed in a future release.")
 def registry_validate_name_sync(
     _client_config: ClientConfig | SdkNamespace,
     name: str,

@@ -50,7 +50,9 @@ class PermissionFilesystem(BaseModel):
 
     mode: Literal["read-only", "workspace-write"] | str | None = None
     """Example: read-only"""
-    allow_write: list[str] | None = Field(None, alias="allowWrite")
+    allow_write: list[str] | None = Field(
+        default=None, validation_alias="allowWrite", serialization_alias="allowWrite"
+    )
     """
     Additional writable paths beyond the workspace. Values must not contain shell-style ${VAR}/$VAR
     expansions.

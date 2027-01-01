@@ -51,7 +51,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -67,8 +67,8 @@ for item in client.action_gateway.output_views_list_paginated():
 Each event arrives as it is sent. The timeout limits the wait for the first answer, not a pause between events.
 
 ```python
-for event in client.harness_runtime.harness_get_session_events(
-    session_id="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+for event in client.serverless_inference.inference_create_chat_completion_stream(
+    messages=[{"role": "user"}], model="llama3-8b-instruct"
 ):
     print(event)
 ```
